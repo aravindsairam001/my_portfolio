@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aravind Sairam - Robotics & AI Engineer specializing in SLAM, ROS, Computer Vision, and Autonomous Systems. Portfolio showcasing drone technology, embedded systems, and innovative robotics projects.">
+    <meta name="description" content="Aravind Sairam - Research and Development Engineer specializing in autonomous systems, auto-parking, SLAM, ROS2, MATLAB, and computer vision.">
     <meta name="keywords" content="robotics, AI, machine learning, SLAM, ROS, computer vision, embedded systems, drone technology, automation, engineering">
     <meta name="author" content="Aravind Sairam">
     <meta name="robots" content="index, follow">
     
     <!-- Open Graph Meta Tags for Social Sharing -->
-    <meta property="og:title" content="Aravind Sairam - Robotics & AI Engineer">
-    <meta property="og:description" content="Specialized in SLAM, ROS, Computer Vision, and Autonomous Systems. Explore my portfolio of innovative robotics and AI projects.">
+    <meta property="og:title" content="Aravind Sairam - Research & Development Engineer">
+    <meta property="og:description" content="Specialized in autonomous systems, auto-parking, SLAM, ROS2, MATLAB, and computer vision. Explore my portfolio and current learning journey.">
     <meta property="og:image" content="images/Aravind.jpg">
     <meta property="og:url" content="https://aravindsairam001.github.io/my_portfolio/">
     <meta property="og:type" content="website">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Aravind Sairam - Robotics & AI Engineer">
-    <meta name="twitter:description" content="Specialized in SLAM, ROS, Computer Vision, and Autonomous Systems.">
+    <meta name="twitter:title" content="Aravind Sairam - Research & Development Engineer">
+    <meta name="twitter:description" content="Specialized in autonomous systems, auto-parking, SLAM, ROS2, MATLAB, and computer vision.">
     <meta name="twitter:image" content="images/Aravind.jpg">
     
-    <title>Aravind Sairam - Robotics & AI Engineer</title>
+    <title>Aravind Sairam - Research & Development Engineer</title>
     <link rel="icon" type="image/png" href="images/Robot_logo.png">
     <link rel="apple-touch-icon" href="images/Robot_logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -47,8 +47,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Aravind Sairam",
-        "jobTitle": "Robotics & AI Engineer",
-        "description": "Specialized in SLAM, ROS, Computer Vision, and Autonomous Systems",
+        "jobTitle": "Research & Development Engineer",
+        "description": "Specialized in autonomous systems, auto-parking, SLAM, ROS2, MATLAB, and computer vision",
         "url": "https://aravindsairam001.github.io/my_portfolio/",
         "email": "aravindsairam98@gmail.com",
         "image": "https://aravindsairam001.github.io/my_portfolio/images/Aravind.jpg",
@@ -67,14 +67,14 @@
         "worksFor": [
             {
                 "@type": "Organization",
-                "name": "KitCounter AI",
-                "description": "Robotic Software Developer"
+                "name": "LongHorn",
+                "description": "Research and Development Engineer"
             }
         ],
         "knowsAbout": [
-            "Robotics", "SLAM", "ROS2", "Computer Vision", "Machine Learning", 
-            "Embedded Systems", "Drone Technology", "Autonomous Systems", 
-            "3D Reconstruction", "YOLOv8", "Python", "C++", "ESP32"
+            "Robotics", "Autonomous Driving", "SLAM", "ROS2", "Computer Vision", "Machine Learning", 
+            "Embedded Systems", "Auto-Parking", "MATLAB", "MPC", "Hybrid A*", 
+            "YOLOv8", "Python", "C++", "ESP32"
         ],
         "sameAs": [
             "https://www.linkedin.com/in/aravindsairam/",
@@ -555,6 +555,68 @@
             0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
             50% { transform: translateY(-20px) rotate(180deg); opacity: 0.6; }
         }
+
+        /* Hero enhancement chips */
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            background: rgba(31, 41, 55, 0.55);
+            color: #e9d5ff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .featured-callout {
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(59, 130, 246, 0.08));
+            box-shadow: 0 10px 35px rgba(168, 85, 247, 0.15);
+        }
+
+        .spotlight-card {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.95), rgba(31, 41, 55, 0.8));
+            border: 1px solid rgba(168, 85, 247, 0.22);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.6), transparent);
+            margin: 0 auto;
+            max-width: 900px;
+        }
+
+        .last-updated-badge {
+            position: absolute;
+            top: -2.3rem;
+            right: 0;
+            z-index: 10;
+            background: rgba(126, 34, 206, 0.95);
+            color: white;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(126, 34, 206, 0.35);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 767px) {
+            .last-updated-badge {
+                position: static;
+                display: inline-flex;
+                margin: 0 auto 0.5rem;
+                white-space: normal;
+                text-align: center;
+            }
+        }
         
         /* Enhanced project cards with preview overlays */
         .project-preview-overlay {
@@ -784,7 +846,15 @@
                     </div>
                 </div>
                 <p class="text-xl md:text-2xl gradient-text mb-8 h-8" id="typewriter"></p>
-                <p class="max-w-3xl mx-auto text-gray-300 mb-10">Architecting intelligent autonomous systems for real-world challenges with expertise in SLAM, ROS, and Computer Vision.</p>
+                <p class="max-w-3xl mx-auto text-gray-300 mb-10">Research and development engineer focused on autonomous systems, auto-parking, SLAM, ROS2, and computer vision.</p>
+                <div class="flex flex-wrap justify-center items-center gap-3 mb-6">
+                    <span class="status-chip">
+                        <span class="h-2 w-2 rounded-full bg-green-400"></span>
+                        Open to Full-time Roles
+                    </span>
+                    <span class="status-chip">Robotics • Autonomous Driving • MATLAB</span>
+                    <span class="status-chip">UK / India / Remote</span>
+                </div>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
                     <a href="#projects" class="btn-primary text-white font-bold py-3 px-8 rounded-full text-lg">
                         Explore My Work
@@ -796,24 +866,14 @@
                         Download Resume
                     </a>
                 </div>
+                <div class="featured-callout max-w-2xl mx-auto mb-8">
+                    <p class="text-sm md:text-base text-purple-100"><strong class="text-white">Latest update:</strong> Portfolio refreshed to reflect my current focus on MATLAB for autonomous driving, including MPC and Hybrid A* planning.</p>
+                </div>
                 <!-- Quick Contact Info -->
                 <div class="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-400 relative">
-                    <span class="last-updated-badge absolute bg-purple-700 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md"
-                        style="top: 0.5rem; right: 1rem; z-index: 10;"
-                        >
-                        <span class="block md:inline">Last updated: July 19, 2025</span>
+                    <span class="last-updated-badge">
+                        Last updated: <span id="lastUpdatedText">April 2026</span>
                     </span>
-                    <style>
-                        @media (max-width: 767px) {
-                            .last-updated-badge {
-                                position: static !important;
-                                display: block;
-                                margin: 1rem auto 0.5rem auto !important;
-                                text-align: center;
-                                width: fit-content;
-                            }
-                        }
-                    </style>
                     <a href="mailto:aravindsairam98@gmail.com" class="hover:text-purple-400 transition-colors flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 012 2z" />
@@ -852,9 +912,9 @@
                 </div>
                 <div class="flex flex-col md:flex-row items-start gap-12">
                     <div class="md:w-2/3 text-lg text-gray-400">
-                        <p class="mb-4">I am a multi-skilled robotics and embedded systems engineer with a strong background in SLAM, ROS, computer vision, and AI/ML. My passion lies in bridging the gap between digital and physical worlds, creating automated solutions that solve tangible problems.</p>
-                        <p class="mb-4">With professional experience in R&D and industrial design at companies like <strong class="text-white">Brakes India</strong> and <strong class="text-white">TCS</strong>, I've honed my skills in bringing complex projects from concept to reality. Currently, I'm channeling this passion into independent research and a service-based startup in India, focusing on 3D modeling and printing for students and innovators.</p>
-                        <p>My work now expands into drone-based systems, 3D reconstruction, and automated defect analysis, where I apply my expertise to push the boundaries of autonomous technology.</p>
+                        <p class="mb-4">I am a robotics and autonomous systems engineer with a strong foundation in SLAM, ROS2, computer vision, and embedded programming. I build practical solutions that connect perception, planning, and control.</p>
+                        <p class="mb-4">My recent work spans autonomous driving technologies, auto-parking systems, and computer-vision pipelines for real-world R&D applications. I enjoy taking ideas from simulation to implementation and collaborating across disciplines.</p>
+                        <p>At the moment, I am strengthening my career growth through MATLAB-based autonomous driving learning, especially MPC and Hybrid A* path planning.</p>
                     </div>
                     <div class="md:w-1/3 w-full">
                         <div class="glass-card rounded-lg p-6">
@@ -884,21 +944,34 @@
         <!-- Key Achievements Section -->
         <section class="py-16 bg-gray-800/50">
             <div class="container mx-auto px-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center w-full">
-                    <div class="glass-card rounded-lg p-6 flex flex-col items-center justify-center h-full">
-                        <div class="text-3xl md:text-5xl font-bold text-purple-400 mb-2">6+</div>
-                        <p class="text-gray-300 text-base md:text-lg">Major Projects</p>
-                        <p class="text-gray-500 text-sm md:text-base">Completed</p>
+                <div class="text-center mb-10">
+                    <p class="text-sm uppercase tracking-[0.35em] text-purple-300 mb-2">Portfolio Snapshot</p>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white">A quick summary of what I bring</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center w-full max-w-4xl mx-auto">
+                    <div class="glass-card rounded-2xl p-6 md:p-8 flex flex-col items-center justify-center h-full border border-purple-500/20">
+                        <div class="w-14 h-14 rounded-full bg-purple-500/15 flex items-center justify-center mb-4 text-purple-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3-1.343 3-3S13.657 2 12 2 9 3.343 9 5s1.343 3 3 3zm0 0v14m0-14c-1.657 0-3 .343-4 1l-4 3v3l4-3v10h8V9l4 3V8l-4-3c-1-.657-2.343-1-4-1z" />
+                            </svg>
+                        </div>
+                        <div class="text-3xl md:text-5xl font-bold text-purple-400 mb-2">4+</div>
+                        <p class="text-gray-300 text-base md:text-lg">Core Domains</p>
+                        <p class="text-gray-500 text-sm md:text-base mt-1">Robotics, AI, Auto-parking, Embedded</p>
                     </div>
-                    <div class="glass-card rounded-lg p-6 flex flex-col items-center justify-center h-full">
-                        <div class="text-3xl md:text-5xl font-bold text-purple-400 mb-2">3+</div>
+                    <div class="glass-card rounded-2xl p-6 md:p-8 flex flex-col items-center justify-center h-full border border-purple-500/20">
+                        <div class="w-14 h-14 rounded-full bg-purple-500/15 flex items-center justify-center mb-4 text-purple-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div class="text-3xl md:text-5xl font-bold text-purple-400 mb-2">5+</div>
                         <p class="text-gray-300 text-base md:text-lg">Years Experience</p>
-                        <p class="text-gray-500 text-sm md:text-base">Robotics R&D</p>
+                        <p class="text-gray-500 text-sm md:text-base mt-1">R&D, systems, and product work</p>
                     </div>
                 </div>
             </div>
         </section>
-                    <span class="absolute top-0 right-0 bg-purple-700 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md" style="margin-top: -2.5rem; margin-right: 0.5rem; z-index:10;">Last updated: July 19, 2025</span>
 
         <!-- Skills Section -->
         <section id="skills" class="section bg-[#0a0a0a]">
@@ -923,7 +996,7 @@
             </div>
         </section>
 
-        <!-- Core Competencies Section
+        <!-- Core Competencies Section -->
         <section class="py-16 bg-[#0a0a0a]">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
@@ -937,112 +1010,54 @@
                     </div>
                     <p class="text-lg gradient-text">Proficiency & Expertise Levels</p>
                 </div>
-                
-                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8"> -->
-                    <!-- Left Column
-                    <div class="space-y-6"> -->
-                        <!-- ROS/ROS2 -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">ROS/ROS2</span>
-                                <span class="text-purple-400 font-bold">90%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 90%"></div>
-                            </div>
-                            <p class="text-gray-400 text-sm mt-2">Advanced navigation, MoveIt, multi-robot systems</p>
-                        </div> -->
-                        
-                        <!-- Python -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">Python</span>
-                                <span class="text-purple-400 font-bold">95%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 95%"></div>
-                            </div>
-                            <p class="text-gray-400 text-sm mt-2">ML/AI, OpenCV, robotics frameworks</p>
-                        </div> -->
-                        
-                        <!-- Computer Vision -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">Computer Vision</span>
-                                <span class="text-purple-400 font-bold">85%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 85%"></div>
-                            </div>
-                            <p class="text-gray-400 text-sm mt-2">YOLO, OpenCV, semantic segmentation</p>
-                        </div> -->
-                        
-                        <!-- SLAM -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">SLAM</span>
-                                <span class="text-purple-400 font-bold">88%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 88%"></div>
-                            </div>
-                            <p class="text-gray-400 text-sm mt-2">Visual SLAM, mapping, localization</p>
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">Autonomous Driving</span><span class="text-purple-400 font-bold">90%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 90%"></div></div>
+                            <p class="text-gray-400 text-sm mt-2">Auto-parking, planning, vehicle system integration</p>
                         </div>
-                    </div> -->
-                    
-                    <!-- Right Column -->
-                    <!-- <div class="space-y-6"> -->
-                        <!-- C/C++ -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">C/C++</span>
-                                <span class="text-purple-400 font-bold">82%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 82%"></div>
-                            </div>
-                            <p class="text-gray-400 text-sm mt-2">Embedded systems, performance optimization</p>
-                        </div> -->
-                        
-                        <!-- Embedded Systems -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">Embedded Systems</span>
-                                <span class="text-purple-400 font-bold">87%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 87%"></div>
-                            </div>
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">ROS/ROS2</span><span class="text-purple-400 font-bold">90%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 90%"></div></div>
+                            <p class="text-gray-400 text-sm mt-2">Navigation, MoveIt, multi-robot systems</p>
+                        </div>
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">Computer Vision</span><span class="text-purple-400 font-bold">85%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 85%"></div></div>
+                            <p class="text-gray-400 text-sm mt-2">YOLO, OpenCV, perception pipelines</p>
+                        </div>
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">MATLAB</span><span class="text-purple-400 font-bold">80%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 80%"></div></div>
+                            <p class="text-gray-400 text-sm mt-2">Modeling, simulation, MPC and Hybrid A* learning</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">Python</span><span class="text-purple-400 font-bold">95%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 95%"></div></div>
+                            <p class="text-gray-400 text-sm mt-2">ML/AI, OpenCV, robotics frameworks</p>
+                        </div>
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">C / C++</span><span class="text-purple-400 font-bold">82%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 82%"></div></div>
+                            <p class="text-gray-400 text-sm mt-2">Embedded systems and performance optimization</p>
+                        </div>
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">Embedded Systems</span><span class="text-purple-400 font-bold">87%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 87%"></div></div>
                             <p class="text-gray-400 text-sm mt-2">ESP32, Arduino, real-time systems</p>
-                        </div> -->
-                        
-                        <!-- 3D Modeling -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">3D Modeling</span>
-                                <span class="text-purple-400 font-bold">80%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 80%"></div>
-                            </div>
+                        </div>
+                        <div class="glass-card rounded-lg p-6">
+                            <div class="flex justify-between mb-2"><span class="text-white font-semibold">3D Modeling</span><span class="text-purple-400 font-bold">80%</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-3"><div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 80%"></div></div>
                             <p class="text-gray-400 text-sm mt-2">SolidWorks, CAD, photogrammetry</p>
-                        </div> -->
-                        
-                        <!-- Machine Learning -->
-                        <!-- <div class="glass-card rounded-lg p-6">
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white font-semibold">Machine Learning</span>
-                                <span class="text-purple-400 font-bold">78%</span>
-                            </div>
-                            <div class="w-full bg-gray-700 rounded-full h-3">
-                                <div class="bg-gradient-to-r from-purple-500 to-fuchsia-500 h-3 rounded-full" style="width: 78%"></div>
-                            </div>
-                            <p class="text-gray-400 text-sm mt-2">Neural networks, model training, deployment</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </section> -->
+        </section>
 
         <!-- Current Learning Section -->
         <section class="py-16 bg-gradient-to-r from-purple-900 via-fuchsia-900 to-gray-900">
@@ -1052,9 +1067,23 @@
                     <p class="text-lg gradient-text animate-typewriter">Expanding my expertise every day.</p>
                 </div>
                 <div class="flex flex-wrap justify-center gap-8">
-                    <div class="glass-card rounded-lg p-6 animate-pulse">
-                        <span class="text-purple-400 text-2xl font-bold mb-2 block">Photogrammetry with COLMAP & Meshlab</span>
-                        <span class="text-gray-300 text-base">Building 3D models from images and refining meshes for robotics and vision applications.</span>
+                    <div class="glass-card rounded-2xl p-6 md:p-8 animate-pulse max-w-2xl w-full border border-fuchsia-500/20">
+                        <span class="text-purple-400 text-2xl font-bold mb-2 block">MATLAB for Autonomous Driving</span>
+                        <span class="text-gray-300 text-base">Learning MPC and Hybrid A* for motion planning, path tracking, and autonomous vehicle workflows.</span>
+                        <div class="mt-5">
+                            <div class="flex justify-between mb-2 text-sm text-gray-400">
+                                <span>Skill-up Progress</span>
+                                <span>Growing daily</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                <div class="bg-gradient-to-r from-purple-500 via-fuchsia-500 to-cyan-400 h-2 rounded-full" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="skill-tag py-1 px-3 rounded-full text-sm">MPC</span>
+                            <span class="skill-tag py-1 px-3 rounded-full text-sm">Hybrid A*</span>
+                            <span class="skill-tag py-1 px-3 rounded-full text-sm">MATLAB</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1074,6 +1103,41 @@
                     </div>
                     <p class="text-lg gradient-text">Applying theory to practice.</p>
                 </div>
+
+                <div class="max-w-6xl mx-auto mb-14 spotlight-card rounded-3xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="relative min-h-[320px] lg:min-h-full">
+                            <img src="images/bridge.png" alt="Featured Bridge Defect Detection project" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-black via-black/30 to-transparent"></div>
+                            <div class="absolute top-5 left-5 flex gap-2 flex-wrap">
+                                <span class="status-chip">Featured</span>
+                                <span class="status-chip">Autonomous Vision</span>
+                            </div>
+                        </div>
+                        <div class="p-8 md:p-10 flex flex-col justify-center">
+                            <p class="text-sm uppercase tracking-[0.3em] text-purple-300 mb-3">Spotlight Project</p>
+                            <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">Drone-Based Bridge Defect Detection</h3>
+                            <p class="text-gray-300 text-lg mb-6">A high-impact structural health monitoring pipeline using drone footage, 3D reconstruction, and semantic segmentation to detect defects on bridge meshes.</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="skill-tag py-1 px-3 rounded-full text-sm">YOLOv8</span>
+                                <span class="skill-tag py-1 px-3 rounded-full text-sm">Photogrammetry</span>
+                                <span class="skill-tag py-1 px-3 rounded-full text-sm">3D Visualization</span>
+                                <span class="skill-tag py-1 px-3 rounded-full text-sm">Python</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="https://github.com/aravindsairam001/project_bridge" target="_blank" rel="noopener noreferrer" class="btn-primary text-white font-bold py-3 px-6 rounded-full text-base inline-flex items-center justify-center gap-2">
+                                    Explore Featured Work
+                                </a>
+                                <a href="#contact" class="border border-purple-500 text-purple-300 hover:bg-purple-500 hover:text-white font-bold py-3 px-6 rounded-full text-base transition-all inline-flex items-center justify-center gap-2">
+                                    Talk About a Role
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider mb-14"></div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Project 1: Drone-Based Bridge Defect Detection (Ongoing) -->
                     <a href="https://github.com/aravindsairam001/project_bridge" target="_blank" rel="noopener noreferrer" class="glass-card rounded-lg overflow-hidden group project-card relative">
@@ -1088,9 +1152,9 @@
                         <div class="p-6 flex flex-col flex-grow">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="text-xl font-bold text-white">Drone-Based Bridge Defect Detection</h3>
-                                <span class="ongoing-tag text-xs font-semibold px-2 py-1 rounded-full">Ongoing</span>
+                                <span class="ongoing-tag text-xs font-semibold px-2 py-1 rounded-full">Selected Work</span>
                             </div>
-                            <p class="mb-4 text-gray-400 flex-grow">An end-to-end pipeline for structural health monitoring. This project uses drone-captured footage to create high-fidelity 3D models via photogrammetry, then runs a semantic segmentation model (YOLOv8) to detect and visualize 19 classes of defects directly onto the 3D mesh.</p>
+                            <p class="mb-4 text-gray-400 flex-grow">An end-to-end pipeline for structural health monitoring. This project uses drone-captured footage to create high-fidelity 3D models via photogrammetry, then runs a semantic segmentation model (YOLOv8) to detect and visualize defects directly onto the 3D mesh.</p>
                             <div class="flex flex-wrap gap-2 mt-auto pt-4"><span class="skill-tag py-1 px-2 rounded-full text-xs">YOLOv8</span><span class="skill-tag py-1 px-2 rounded-full text-xs">Photogrammetry</span><span class="skill-tag py-1 px-2 rounded-full text-xs">3D Visualization</span><span class="skill-tag py-1 px-2 rounded-full text-xs">Python</span></div>
                         </div>
                     </a>
@@ -1123,7 +1187,7 @@
                         <div class="p-6 flex flex-col flex-grow">
                              <div class="flex justify-between items-start mb-2">
                                 <h3 class="text-xl font-bold text-white">Kitchen Cleaning Robot Simulation</h3>
-                                <span class="ongoing-tag text-xs font-semibold px-2 py-1 rounded-full">Ongoing</span>
+                                <span class="ongoing-tag text-xs font-semibold px-2 py-1 rounded-full">Selected Work</span>
                             </div>
                             <p class="mb-4 text-gray-400 flex-grow">Designed a ROS2 simulation featuring a UR5e/xArm robotic arm for an automated kitchen cleaning task. The robot performs scene segmentation via an RGB-D camera and executes precise circular cleaning paths within a basin using MoveIt for motion planning.</p>
                             <div class="flex flex-wrap gap-2 mt-auto pt-4"><span class="skill-tag py-1 px-2 rounded-full text-xs">ROS2</span><span class="skill-tag py-1 px-2 rounded-full text-xs">MoveIt</span><span class="skill-tag py-1 px-2 rounded-full text-xs">Gazebo</span><span class="skill-tag py-1 px-2 rounded-full text-xs">RGB-D</span></div>
@@ -1141,7 +1205,7 @@
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-white mb-2">Dual-Robotic SLAM Search & Rescue</h3>
-                            <p class="mb-4 text-gray-400 flex-grow">Led a team to develop a search-and-rescue system with two TurtleBots, achieving a 78% success rate in complex Gazebo simulations. The project involved coordinated multi-robot SLAM, map merging, and human detection using Darknet (YOLO).</p>
+                            <p class="mb-4 text-gray-400 flex-grow">Led a team to develop a search-and-rescue system with two TurtleBots. The project involved coordinated multi-robot SLAM, map merging, and human detection using Darknet (YOLO).</p>
                             <div class="flex flex-wrap gap-2 mt-auto pt-4"><span class="skill-tag py-1 px-2 rounded-full text-xs">SLAM</span><span class="skill-tag py-1 px-2 rounded-full text-xs">ROS</span><span class="skill-tag py-1 px-2 rounded-full text-xs">Gazebo</span><span class="skill-tag py-1 px-2 rounded-full text-xs">YOLO</span><span class="skill-tag py-1 px-2 rounded-full text-xs">TurtleBot</span></div>
                         </div>
                     </a>
@@ -1196,9 +1260,10 @@
                     <p class="text-lg gradient-text">My Career Journey</p>
                 </div>
                 <div class="max-w-3xl mx-auto relative border-l-2 border-gray-800/50">
-                    <div class="mb-12 pl-10 relative timeline-item"><div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-[#0a0a0a] timeline-dot"></div><h3 class="text-xl font-bold text-white">Robotic Software Developer (Proof of Concept)</h3><p class="text-md text-gray-500 mb-2">KitCounter AI, UK | 2023 - 2024</p><p class="text-gray-400">Developed real-time object detection pipelines using YOLOv7 with Intel RealSense Depth Cameras, crucial for visual SLAM and semantic mapping. Created and tested custom perception pipelines to enhance robot awareness and interaction with its environment.</p></div>
-                    <div class="mb-12 pl-10 relative timeline-item"><div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-[#0a0a0a] timeline-dot"></div><h3 class="text-xl font-bold text-white">Associate Systems Engineer</h3><p class="text-md text-gray-500 mb-2">Tata Consultancy Services (TCS) | 2021 - 2022</p><p class="text-gray-400">Gained valuable exposure to corporate-scale software engineering practices and product development lifecycles. Contributed to internal project deliverables and client-focused engineering work, enhancing my skills in a structured corporate environment.</p></div>
-                    <div class="pl-10 relative timeline-item"><div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-[#0a0a0a] timeline-dot"></div><h3 class="text-xl font-bold text-white">R&D Design Engineer</h3><p class="text-md text-gray-500 mb-2">Brakes India Pvt. Ltd. | 2020 - 2021</p><p class="text-gray-400">Worked on heavy-duty vehicle brake system design, collaborating with major clients like Mercedes-Benz and Mahindra. My role involved design validation, documentation, and prototyping, providing a strong foundation in industrial engineering and product development.</p></div>
+                    <div class="mb-12 pl-10 relative timeline-item"><div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-[#0a0a0a] timeline-dot"></div><h3 class="text-xl font-bold text-white">Research & Development Engineer</h3><p class="text-md text-gray-500 mb-2">LongHorn, Shenzhen, China | 2024 - Present</p><p class="text-gray-400">Developing autonomous driving technologies for major automotive manufacturers with a focus on auto-parking systems, surround-view support, and integration across cross-functional teams.</p></div>
+                    <div class="mb-12 pl-10 relative timeline-item"><div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-[#0a0a0a] timeline-dot"></div><h3 class="text-xl font-bold text-white">Robotics Software Developer</h3><p class="text-md text-gray-500 mb-2">KitCounter AI, UK | 2023 - 2024</p><p class="text-gray-400">Built computer-vision pipelines for real-time food identification and differentiation using Intel RealSense depth cameras and YOLOv7, with supporting nutritional database integration and custom datasets.</p></div>
+                    <div class="mb-12 pl-10 relative timeline-item"><div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-[#0a0a0a] timeline-dot"></div><h3 class="text-xl font-bold text-white">Systems Engineer</h3><p class="text-md text-gray-500 mb-2">General Electric – TCS | 2021 - 2022</p><p class="text-gray-400">Managed cloud-based trip data for wind turbines, supported PLC and industrial controller integration, and contributed to software updates across multiple sites using Git and Agile workflows.</p></div>
+                    <div class="pl-10 relative timeline-item"><div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-[#0a0a0a] timeline-dot"></div><h3 class="text-xl font-bold text-white">Mechanical Design Engineer Intern</h3><p class="text-md text-gray-500 mb-2">Brakes India | 2020</p><p class="text-gray-400">Designed an IoT-based brake-wear warning system, created 3D models and drawings in NX CAD and SolidWorks, and supported electromechanical system development for heavy vehicles.</p></div>
                 </div>
             </div>
         </section>
@@ -1378,6 +1443,17 @@
             </div>
         </section>
 
+        <!-- Signature Section -->
+        <section class="py-14 bg-[#0a0a0a]">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 md:p-10 text-center border border-purple-500/15">
+                    <p class="text-sm uppercase tracking-[0.3em] text-purple-300 mb-3">What I care about</p>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">Turning perception, planning, and control into dependable real-world systems.</h3>
+                    <p class="text-gray-300 text-lg">I like building work that feels practical, precise, and useful. Right now, I’m deepening my skills in MATLAB, MPC, and Hybrid A* to grow further in autonomous driving.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- Contact Section -->
         <section id="contact" class="section bg-[#0a0a0a]">
             <div class="container mx-auto px-6">
@@ -1390,7 +1466,7 @@
                         </div>
                         <h2 class="text-3xl md:text-4xl font-bold text-white">LET'S BUILD SOMETHING AMAZING</h2>
                     </div>
-                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">I'm actively seeking roles in SLAM, robotics, and AI/ML. If you have an exciting opportunity or a project in mind, let's connect.</p>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">I'm actively seeking roles in autonomous systems, automotive R&D, robotics, and AI. If you have an opportunity or a project in mind, let's connect.</p>
                 </div>
                 
                 <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -1398,7 +1474,7 @@
                     <div class="space-y-8">
                         <div>
                             <h3 class="text-2xl font-bold text-white mb-6">Get In Touch</h3>
-                            <p class="text-gray-400 mb-8">Ready to discuss robotics, AI, or potential collaborations? I'd love to hear from you!</p>
+                            <p class="text-gray-400 mb-8">I’m open to full-time roles, collaborations, consulting conversations, and anything aligned with autonomous driving or robotics.</p>
                         </div>
                         
                         <!-- Contact Methods -->
@@ -1539,10 +1615,10 @@
                 </a>
             </div>
             <div class="mb-4 text-sm text-gray-400">
-                <p>Made with ❤️ using modern web technologies</p>
+                <p>Research • Build • Ship</p>
             </div>
-            <p class="text-sm">&copy; 2025 Aravind Sairam. All Rights Reserved.</p>
-            <p class="text-xs mt-2 gradient-text">Designed & Built with Passion • Robotics Engineer • AI Enthusiast</p>
+            <p class="text-sm">&copy; <span id="currentYear">2026</span> Aravind Sairam. All Rights Reserved.</p>
+            <p class="text-xs mt-2 gradient-text">Designed & Built with Passion • Autonomous Systems • MATLAB Learner</p>
         </div>
     </footer>
 
@@ -1607,7 +1683,7 @@
 
         // Typewriter effect
         const typewriterElement = document.getElementById('typewriter');
-        const textToType = "Robotics & AI Engineer";
+        const textToType = "Research & Development Engineer";
         let index = 0;
         function typeWriter() {
             if (index < textToType.length) {
@@ -1620,6 +1696,21 @@
                     index = 0;
                     typeWriter();
                 }, 5000); // Restart after 5 seconds
+            }
+        }
+
+        function initDynamicDates() {
+            const now = new Date();
+            const yearEl = document.getElementById('currentYear');
+            const lastUpdatedEl = document.getElementById('lastUpdatedText');
+
+            if (yearEl) {
+                yearEl.textContent = String(now.getFullYear());
+            }
+
+            if (lastUpdatedEl) {
+                const formatted = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+                lastUpdatedEl.textContent = formatted;
             }
         }
         
@@ -1775,7 +1866,7 @@
 
         // Enhanced particle system for hero section
         function createParticles() {
-            const heroSection = document.querySelector('#hero');
+            const heroSection = document.querySelector('#home');
             if (!heroSection) return;
 
             const particlesContainer = document.createElement('div');
@@ -1948,7 +2039,7 @@
             
             // Animate out and remove
             setTimeout(() => {
-                notification.style.transform = 'translateX(full)';
+                notification.style.transform = 'translateX(120%)';
                 setTimeout(() => notification.remove(), 300);
             }, 4000);
         }
@@ -2010,6 +2101,7 @@
 
         // Initialize all enhancements
         document.addEventListener('DOMContentLoaded', function() {
+            initDynamicDates();
             initScrollReveal();
             animateProgressBars();
             createParticles();
