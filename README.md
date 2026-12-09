@@ -1,70 +1,40 @@
-# Aravind Sairam - Portfolio Website
+# Aravind Sairam: Portfolio
 
-🤖 **Robotics & AI Engineer Portfolio**
+Personal site for Aravind Sairam, robotics software engineer (perception and planning for automated parking, SLAM, computer vision).
 
-A modern, responsive portfolio website showcasing my expertise in robotics, embedded systems, SLAM, and computer vision.
+**Live:** https://aravindsairam001.github.io/my_portfolio/
 
-## ✨ Features
+## Design
 
-- **Modern Design**: Glass morphism UI with 3D particle background
-- **Responsive Layout**: Optimized for all devices
-- **Interactive Elements**: Smooth animations and hover effects
-- **3D Graphics**: Three.js powered particle system
-- **Typewriter Effect**: Dynamic text animation
-- **Project Showcase**: Detailed project cards with GitHub links
-- **Professional Experience**: Timeline-based career journey
-- **Certifications**: Downloadable certificate gallery
+The theme is an engineering console: graphite surfaces, a hairline grid, an amber accent for sensors and warnings, and cyan for trajectories.
+The hero is a small in-browser simulation of an auto-park manoeuvre: a lidar scan, a best-first search over motion primitives, then a forward + reverse-arc + reverse-straight park into a free bay.
+It pauses when off-screen and shows a static frame for visitors who prefer reduced motion.
 
-## 🛠️ Technologies Used
+No frameworks or build step. Plain HTML, CSS and JS.
 
-- HTML5 & CSS3
-- JavaScript (ES6+)
-- Three.js for 3D graphics
-- Tailwind CSS for styling
-- ScrollReveal for animations
-
-## 🚀 Live Demo
-
-Visit the live website: [Your GitHub Pages URL]
-
-## 📁 Project Structure
+## Structure
 
 ```
-portfolio/
-├── index.html          # Main website file
-├── images/            # Profile and project images
-├── Certifications/    # Downloadable certificates
-└── README.md         # This file
+index.html              # single page: hero, work, experience, skills, about, contact
+assets/css/style.css    # all styles (design tokens at the top)
+assets/js/main.js       # nav, reveal-on-scroll, contact form, planner simulation
+assets/img/             # WebP project images (≈600 KB total)
+assets/favicon.svg
+resume/                 # CV served by the "Download CV" links
+Certifications/         # certificate files linked from the About section
 ```
 
-## 🎯 Sections
+## Editing
 
-- **About**: Professional background and education
-- **Skills**: Technical expertise across robotics, AI/ML, and embedded systems
-- **Projects**: Featured projects with live demos and source code
-- **Experience**: Professional career timeline
-- **Certifications**: Industry certifications and achievements
-- **Contact**: Direct contact information
+- **Content:** edit `index.html` directly. Each case study is an `<article class="case">`; smaller projects are `<a class="mini">` cards.
+- **Colours and fonts:** change the CSS variables in `:root` at the top of `style.css`.
+- **New images:** export at about 1400 px wide as WebP and put them in `assets/img/`.
+- **CV:** replace `resume/Aravind_Sairam_Resume.pdf`, keeping the same filename.
+- **Contact form:** uses [Web3Forms](https://web3forms.com); the access key is in the form's hidden `access_key` field.
 
-## 📊 Projects Highlighted
+## Local preview
 
-1. **Drone-Based Bridge Defect Detection** - YOLOv8 + Photogrammetry
-2. **Person-Following Drone** - ESP32 + Computer Vision
-3. **Kitchen Cleaning Robot** - ROS2 + MoveIt
-4. **Dual-Robot SLAM** - Multi-robot coordination
-5. **IoT Brake System** - Industrial IoT solution
-6. **Disabled-Friendly E-Vehicle** - Accessibility-focused design
-
-## 🤝 Connect With Me
-
-- **Email**: aravindsairam98@gmail.com
-- **LinkedIn**: [linkedin.com/in/aravindsairam](https://www.linkedin.com/in/aravindsairam/)
-- **GitHub**: [github.com/aravindsairam001](https://github.com/aravindsairam001)
-
-## 📜 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-*Designed & Built with Passion by Aravind Sairam*
+```
+python3 -m http.server 8000
+# open http://localhost:8000
+```
