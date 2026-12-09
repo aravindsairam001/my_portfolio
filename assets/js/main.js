@@ -1,39 +1,76 @@
 /* ==========================================================
    Aravind Sairam: portfolio scripts
-   1. UI: nav, active section, reveal, contact form
-   2. Hero: auto-park planner simulation (canvas, no deps)
+   0. Config (analytics)
+   1. UI: theme, nav, active section, reveal, contact form
+   2. Hero: interactive auto-park planner simulation (canvas, no deps)
    ========================================================== */
 (function () {
     'use strict';
-    document.documentElement.classList.add('js');
+
+    /* ---------------- 0. Config ----------------
+       Analytics: privacy-friendly GoatCounter (no cookies, no personal data).
+       Sign up at https://www.goatcounter.com, pick a code (e.g. "aravindsairam"),
+       and put it below. Empty string = analytics off.
+       Clicks on elements with data-goatcounter-click="name" are counted as events. */
+    var GOATCOUNTER_CODE = 'aravindsairam001';
+
+    if (GOATCOUNTER_CODE && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) && location.protocol !== 'file:') {
+        var gc = document.createElement('script');
+        gc.async = true;
+        gc.src = 'https://gc.zgo.at/count.js';
+        gc.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count');
+        document.head.appendChild(gc);
+    }
+
+    var root = document.documentElement;
+    root.classList.add('js');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------------- 1. UI ---------------- */
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+    // Theme: explicit choice is stored; otherwise follow the OS.
+    var lightMq = window.matchMedia('(prefers-color-scheme: light)');
+    function currentTheme() { return root.getAttribute('data-theme') || (lightMq.matches ? 'light' : 'dark'); }
+    function themeChanged() { document.dispatchEvent(new CustomEvent('themechange')); }
+    var themeBtn = document.querySelector('.theme-toggle');
+    function syncThemeLabel() {
+        if (themeBtn) themeBtn.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    if (themeBtn) {
+        syncThemeLabel();
+        themeBtn.addEventListener('click', function () {
+            var next = currentTheme() === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            syncThemeLabel(); themeChanged();
+        });
+    }
+    if (lightMq.addEventListener) lightMq.addEventListener('change', function () { syncThemeLabel(); themeChanged(); });
+
     // Mobile nav
     var toggle = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
+    function closeNav() {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+    }
     if (toggle && nav) {
         toggle.addEventListener('click', function () {
             var open = nav.classList.toggle('is-open');
             toggle.setAttribute('aria-expanded', String(open));
             toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         });
-        nav.addEventListener('click', function (e) {
-            if (e.target.tagName === 'A') {
-                nav.classList.remove('is-open');
-                toggle.setAttribute('aria-expanded', 'false');
-                toggle.setAttribute('aria-label', 'Open menu');
-            }
-        });
+        nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeNav(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeNav(); toggle.focus(); } });
     }
 
-    // Active section in nav
-    var links = {};
-    document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
     if ('IntersectionObserver' in window) {
+        // Active section in nav (homepage only)
+        var links = {};
+        document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
         var secObs = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
                 if (en.isIntersecting && links[en.target.id]) {
@@ -55,7 +92,8 @@
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
     }
 
-    // Contact form (Web3Forms)
+    // Contact form (Web3Forms). If the service is unreachable (e.g. some networks
+    // block it), the error message points to email instead.
     var form = document.getElementById('contact-form');
     var statusEl = document.getElementById('form-status');
     if (form && window.fetch) {
@@ -64,7 +102,9 @@
             var btn = form.querySelector('button[type="submit"]');
             btn.disabled = true; btn.textContent = 'Sending…';
             statusEl.className = 'form-status'; statusEl.textContent = '';
-            fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+            var ctrl = window.AbortController ? new AbortController() : null;
+            var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 12000);
+            fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
                 .then(function (r) { return r.json(); })
                 .then(function (data) {
                     if (data && data.success) {
@@ -75,9 +115,9 @@
                 })
                 .catch(function () {
                     statusEl.className = 'form-status err';
-                    statusEl.textContent = 'Something went wrong. Please email aravindsairam98@gmail.com directly.';
+                    statusEl.innerHTML = 'The form couldn’t be sent from your network. Please email <a href="mailto:aravindsairam98@gmail.com">aravindsairam98@gmail.com</a> directly.';
                 })
-                .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+                .then(function () { if (timer) clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send message'; });
         });
     }
 
@@ -88,15 +128,25 @@
 
     var W = 32, H = 19;                 // world size, metres
     var CAR_L = 4.6, CAR_W = 1.9;
-    var SLOT_W = 2.7, SLOT_X0 = 1.0;
+    var SLOTS = 11, SLOT_W = 2.7, SLOT_X0 = 1.0;
     var TOP_Y0 = 0.3, TOP_Y1 = 5.5, BOT_Y0 = 13.5;
     var LANE_Y = 10.5, R = 4.5;          // aisle centreline, min turning radius
     var START_X = 2.6;
-    var C = {
-        grid: '#151920', grid5: '#1c2129', lines: '#2a3039',
-        car: '#161a20', carEdge: '#323944', accent: '#f5a524', cyan: '#4cc9f0',
-        text: '#949ba5'
-    };
+    var MAX_TARGET = 8;                  // bays further right need more room than this manoeuvre has
+
+    // Colours come from CSS custom properties, so the canvas follows the theme.
+    var C = {};
+    function readColors() {
+        var cs = getComputedStyle(root);
+        function v(n) { return cs.getPropertyValue(n).trim(); }
+        C = {
+            grid: v('--sim-grid'), grid5: v('--sim-grid5'), lines: v('--sim-lines'),
+            car: v('--sim-car'), carEdge: v('--sim-car-edge'), occ: v('--sim-occ'), ray: v('--sim-ray'),
+            tree: v('--sim-tree'), accent: v('--accent'), fill: v('--accent-fill'), cyan: v('--cyan'),
+            ok: v('--ok'), err: v('--err'), muted: v('--muted')
+        };
+    }
+    readColors();
 
     var tm = {
         mode: document.getElementById('tm-mode'), x: document.getElementById('tm-x'),
@@ -109,48 +159,53 @@
     function resize() {
         var rect = canvas.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        scale = rect.width / W;
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        scale = rect.width / W || 1;
     }
 
-    // seeded RNG so each cycle differs but is deterministic within a cycle
     function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+    function box(cx, cy, w, h) { return { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 }; }
+    function slotX(i) { return SLOT_X0 + SLOT_W * (i + 0.5); }
 
-    /* ---- scenario ---- */
-    var S; // current scenario
-    function buildScenario(seed) {
-        var rand = rng(seed);
-        var target = 4 + Math.floor(rand() * 5);   // slot index 4..8
-        var cars = [];
-        for (var i = 0; i < 11; i++) {
-            var cx = SLOT_X0 + SLOT_W * (i + 0.5);
-            if (i !== target && rand() < 0.78) cars.push(box(cx + (rand() - 0.5) * 0.3, 2.9 + (rand() - 0.5) * 0.3, CAR_W, CAR_L));
-            if (rand() < 0.65) cars.push(box(cx + (rand() - 0.5) * 0.3, 16.2 + (rand() - 0.5) * 0.3, CAR_W, CAR_L));
+    /* ---- scenario ----
+       layout: { top: [car|null x11], bottom: [car|null x11] }  (cars are boxes) */
+    var S, layout;
+    function randomLayout(seed) {
+        var rand = rng(seed), top = [], bottom = [];
+        for (var i = 0; i < SLOTS; i++) {
+            var cx = slotX(i);
+            top.push(rand() < 0.78 ? box(cx + (rand() - 0.5) * 0.3, 2.9 + (rand() - 0.5) * 0.3, CAR_W, CAR_L) : null);
+            bottom.push(rand() < 0.65 ? box(cx + (rand() - 0.5) * 0.3, 16.2 + (rand() - 0.5) * 0.3, CAR_W, CAR_L) : null);
         }
-        var sx = SLOT_X0 + SLOT_W * (target + 0.5);
+        var target = 4 + Math.floor(rand() * 5);
+        top[target] = null;
+        return { top: top, bottom: bottom, target: target };
+    }
+    function buildScenario(target, skipScan) {
+        layout.top[target] = null;
+        var cars = layout.top.concat(layout.bottom).filter(Boolean);
+        var sx = slotX(target);
         var goal = { x: sx, y: 2.9, th: Math.PI / 2 };
-        var path = buildPath(sx);
-        var tree = search({ x: START_X, y: LANE_Y, th: 0 }, goal, cars);
         return {
-            cars: cars, target: target, sx: sx, goal: goal, path: path, tree: tree,
-            occ: {}, trail: [], t: 0, phase: 'SCAN', phaseT: 0, s: 0, v: 0, sweep: 0
+            cars: cars, target: target, goal: goal,
+            path: buildPath(sx), tree: search({ x: START_X, y: LANE_Y, th: 0 }, goal, cars),
+            occ: {}, t: 0, phase: skipScan ? 'SEARCH' : 'SCAN', phaseT: 0, s: 0, v: 0, dir: 1, sweep: 0,
+            flash: null
         };
     }
-    function box(cx, cy, w, h) { return { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 }; }
 
-    // Forward straight → reverse arc (90°) → reverse straight into bay.
+    // Forward straight -> reverse arc (90 deg) -> reverse straight into the bay.
     function buildPath(sx) {
-        var pts = [], ds = 0.05, x, y, th;
+        var pts = [], ds = 0.05, x, y, i;
         var xTurn = sx + R;
         for (x = START_X; x <= xTurn; x += ds) pts.push({ x: x, y: LANE_Y, th: 0, dir: 1 });
         var cx = sx + R, cy = LANE_Y - R, n = Math.ceil((Math.PI / 2 * R) / ds);
-        for (var i = 0; i <= n; i++) {
+        for (i = 0; i <= n; i++) {
             var phi = Math.PI / 2 + (Math.PI / 2) * (i / n);
             pts.push({ x: cx + R * Math.cos(phi), y: cy + R * Math.sin(phi), th: phi - Math.PI / 2, dir: -1 });
         }
         for (y = LANE_Y - R; y >= 2.9; y -= ds) pts.push({ x: sx, y: y, th: Math.PI / 2, dir: -1 });
-        // cumulative arc length + segment boundaries (direction changes)
         var s = 0; pts[0].s = 0;
         for (i = 1; i < pts.length; i++) { s += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); pts[i].s = s; }
         var segs = [], start = 0;
@@ -159,13 +214,13 @@
         return { pts: pts, len: s, segs: segs };
     }
 
-    // Best-first search over motion primitives (Hybrid-A*-flavoured). Records expansion order.
+    // Best-first search over motion primitives (Hybrid-A*-flavoured). Records expansion order for display.
     function search(start, goal, cars) {
         var L = 2.0, K = [-1 / R, 0, 1 / R], DIRS = [1, -1];
-        var open = [{ x: start.x, y: start.y, th: start.th, g: 0 }];
+        var open = [{ x: start.x, y: start.y, th: start.th, g: 0, f: 0 }];
         var closed = {}, edges = [], MAX = 420;
         function key(p) { return Math.round(p.x) + ',' + Math.round(p.y) + ',' + Math.round(norm(p.th) / (Math.PI / 8)); }
-        function h(p) { return Math.hypot(p.x - goal.x, p.y - goal.y) + 1.5 * Math.abs(angDiff(p.th, goal.th)); }
+        function h(p) { return Math.hypot(p.x - goal.x, p.y - goal.y) + 1.5 * angDiff(p.th, goal.th); }
         function blocked(p) {
             if (p.x < 1 || p.x > W - 1 || p.y < 1 || p.y > H - 1) return true;
             for (var i = 0; i < cars.length; i++) {
@@ -209,7 +264,6 @@
             var tmin = Math.max(Math.min(t1, t2), Math.min(t3, t4)), tmax = Math.min(Math.max(t1, t2), Math.max(t3, t4));
             if (tmax >= 0 && tmin <= tmax && tmin > 0 && tmin < best) { best = tmin; car = true; }
         }
-        // walls
         var tw = dx > 0 ? (W - ox) / dx : dx < 0 ? -ox / dx : Infinity;
         var th = dy > 0 ? (H - oy) / dy : dy < 0 ? -oy / dy : Infinity;
         if (Math.min(tw, th) < best) { best = Math.min(tw, th); car = false; }
@@ -235,53 +289,53 @@
     }
 
     /* ---- draw ---- */
+    var hoverSlot = -1;
     function draw() {
         var px = 1 / scale;
         ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
         ctx.clearRect(0, 0, W, H);
 
-        // grid
         ctx.lineWidth = px;
         for (var gx = 0; gx <= W; gx++) { ctx.strokeStyle = gx % 5 ? C.grid : C.grid5; line(gx, 0, gx, H); }
         for (var gy = 0; gy <= H; gy++) { ctx.strokeStyle = gy % 5 ? C.grid : C.grid5; line(0, gy, W, gy); }
 
-        // bay markings
         ctx.strokeStyle = C.lines; ctx.lineWidth = 1.5 * px;
-        for (var i = 0; i <= 11; i++) {
+        for (var i = 0; i <= SLOTS; i++) {
             var x = SLOT_X0 + SLOT_W * i;
             line(x, TOP_Y0, x, TOP_Y1); line(x, BOT_Y0, x, H - 0.3);
         }
-        line(SLOT_X0, TOP_Y1, SLOT_X0 + SLOT_W * 11, TOP_Y1);
-        line(SLOT_X0, BOT_Y0, SLOT_X0 + SLOT_W * 11, BOT_Y0);
+        line(SLOT_X0, TOP_Y1, SLOT_X0 + SLOT_W * SLOTS, TOP_Y1);
+        line(SLOT_X0, BOT_Y0, SLOT_X0 + SLOT_W * SLOTS, BOT_Y0);
 
-        // occupancy from lidar
-        ctx.fillStyle = 'rgba(245,165,36,0.22)';
+        // hover highlight on clickable bays
+        if (hoverSlot >= 0) {
+            ctx.fillStyle = hoverSlot <= MAX_TARGET ? 'rgba(' + C.tree + ',0.08)' : 'rgba(128,128,128,0.06)';
+            ctx.fillRect(SLOT_X0 + SLOT_W * hoverSlot, TOP_Y0, SLOT_W, TOP_Y1 - TOP_Y0);
+        }
+
+        ctx.fillStyle = C.occ;
         for (var k in S.occ) { var p = k.split(','); ctx.fillRect(p[0] * 0.5, p[1] * 0.5, 0.5, 0.5); }
 
-        // parked cars
         S.cars.forEach(function (c) {
             ctx.fillStyle = C.car; ctx.strokeStyle = C.carEdge; ctx.lineWidth = px;
             roundRect(c.x0, c.y0, c.x1 - c.x0, c.y1 - c.y0, 0.35); ctx.fill(); ctx.stroke();
         });
 
         var ph = S.phase;
-        // target bay
         if (ph !== 'SCAN' || S.phaseT > 0.7) {
             var bx = SLOT_X0 + SLOT_W * S.target;
             ctx.setLineDash([0.35, 0.25]); ctx.strokeStyle = C.accent; ctx.lineWidth = 1.5 * px;
             ctx.strokeRect(bx + 0.2, TOP_Y0 + 0.2, SLOT_W - 0.4, TOP_Y1 - TOP_Y0 - 0.4);
             ctx.setLineDash([]);
-            ctx.fillStyle = 'rgba(245,165,36,0.06)'; ctx.fillRect(bx + 0.2, TOP_Y0 + 0.2, SLOT_W - 0.4, TOP_Y1 - TOP_Y0 - 0.4);
-            if (ph !== 'PARKED' && !(ph === 'TRACK' && S.dir < 0)) label('FREE BAY', bx + SLOT_W / 2, TOP_Y1 - 0.6, C.accent, 'center');
+            if (ph !== 'PARKED' && !(ph === 'TRACK' && S.dir < 0)) label('TARGET', bx + SLOT_W / 2, TOP_Y1 - 0.6, C.accent, 'center');
         }
 
-        // search tree
         var nEdges = 0, alphaT = 1;
         if (ph === 'SEARCH') nEdges = Math.floor(S.tree.length * Math.min(1, S.phaseT / 1.8));
         else if (ph === 'PLAN') { nEdges = S.tree.length; alphaT = 1 - 0.6 * Math.min(1, S.phaseT / 0.7); }
         else if (ph === 'TRACK' || ph === 'PARKED') { nEdges = S.tree.length; alphaT = 0.4 * (ph === 'PARKED' ? Math.max(0, 1 - S.phaseT) : 1); }
         if (nEdges) {
-            ctx.strokeStyle = 'rgba(76,201,240,' + (0.28 * alphaT) + ')'; ctx.lineWidth = px;
+            ctx.strokeStyle = 'rgba(' + C.tree + ',' + (0.3 * alphaT) + ')'; ctx.lineWidth = px;
             ctx.beginPath();
             for (var e = 0; e < nEdges; e++) {
                 var poly = S.tree[e]; ctx.moveTo(poly[0][0], poly[0][1]);
@@ -294,58 +348,57 @@
             }
         }
 
-        // planned path
         if (ph === 'PLAN' || ph === 'TRACK' || ph === 'PARKED') {
             var upto = ph === 'PLAN' ? S.path.len * Math.min(1, S.phaseT / 0.6) : S.path.len;
-            var pts = S.path.pts;
+            var pts = S.path.pts, m;
             ctx.lineWidth = 2 * px; ctx.strokeStyle = C.cyan; ctx.setLineDash([0.4, 0.25]);
             ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-            for (var m = 1; m < pts.length && pts[m].s <= upto; m += 2) ctx.lineTo(pts[m].x, pts[m].y);
+            for (m = 1; m < pts.length && pts[m].s <= upto; m += 2) ctx.lineTo(pts[m].x, pts[m].y);
             ctx.stroke(); ctx.setLineDash([]);
             if (ph === 'TRACK' || ph === 'PARKED') {
-                ctx.strokeStyle = 'rgba(245,165,36,0.55)'; ctx.lineWidth = 2 * px;
+                ctx.strokeStyle = C.accent; ctx.globalAlpha = 0.6; ctx.lineWidth = 2 * px;
                 ctx.beginPath();
                 for (m = 0; m < pts.length && pts[m].s <= S.s; m += 2) { if (m === 0) ctx.moveTo(pts[m].x, pts[m].y); else ctx.lineTo(pts[m].x, pts[m].y); }
-                ctx.stroke();
+                ctx.stroke(); ctx.globalAlpha = 1;
             }
         }
 
-        // ego + lidar
         var ego = poseAt(S.s);
         if (ph !== 'PARKED') {
-            ctx.strokeStyle = 'rgba(245,165,36,0.07)'; ctx.lineWidth = px;
+            ctx.strokeStyle = C.ray; ctx.lineWidth = px;
             ctx.fillStyle = C.accent;
-            var base = S.sweep;
             ctx.beginPath();
             var hits = [];
             for (var r = 0; r < RAYS; r++) {
-                var a = base + r * (2 * Math.PI / RAYS);
-                var h = castRay(ego.x, ego.y, a, S.cars);
-                ctx.moveTo(ego.x, ego.y); ctx.lineTo(h.x, h.y);
-                if (h.hit) { hits.push(h); S.occ[Math.floor(h.x * 2) + ',' + Math.floor(h.y * 2)] = 1; }
+                var a = S.sweep + r * (2 * Math.PI / RAYS);
+                var hh = castRay(ego.x, ego.y, a, S.cars);
+                ctx.moveTo(ego.x, ego.y); ctx.lineTo(hh.x, hh.y);
+                if (hh.hit) { hits.push(hh); S.occ[Math.floor(hh.x * 2) + ',' + Math.floor(hh.y * 2)] = 1; }
             }
             ctx.stroke();
             hits.forEach(function (h) { ctx.fillRect(h.x - 0.07, h.y - 0.07, 0.14, 0.14); });
         }
-        drawCar(ego.x, ego.y, ego.th, px);
+        drawCar(ego.x, ego.y, ego.th);
 
-        // labels
-        if (ph === 'PARKED') label('PARKED ✓', S.goal.x, 6.6, '#3ddc84', 'center');
+        if (ph === 'PARKED') label('PARKED ✓', S.goal.x, 6.6, C.ok, 'center');
+        if (S.flash && S.flash.t > 0) {
+            ctx.globalAlpha = Math.min(1, S.flash.t);
+            label(S.flash.text, S.flash.x, 6.6, C.err, 'center');
+            ctx.globalAlpha = 1;
+        }
     }
 
-    function drawCar(x, y, th, px) {
+    function drawCar(x, y, th) {
         ctx.save(); ctx.translate(x, y); ctx.rotate(th);
-        ctx.fillStyle = C.accent;
+        ctx.fillStyle = C.fill;
         roundRect(-CAR_L / 2, -CAR_W / 2, CAR_L, CAR_W, 0.4); ctx.fill();
         ctx.fillStyle = 'rgba(26,18,3,0.75)';
-        roundRect(CAR_L / 2 - 1.55, -CAR_W / 2 + 0.25, 0.75, CAR_W - 0.5, 0.15); ctx.fill();    // windscreen
-        roundRect(-CAR_L / 2 + 0.45, -CAR_W / 2 + 0.3, 0.5, CAR_W - 0.6, 0.12); ctx.fill();     // rear glass
-        // camera markers (surround view)
+        roundRect(CAR_L / 2 - 1.55, -CAR_W / 2 + 0.25, 0.75, CAR_W - 0.5, 0.15); ctx.fill();
+        roundRect(-CAR_L / 2 + 0.45, -CAR_W / 2 + 0.3, 0.5, CAR_W - 0.6, 0.12); ctx.fill();
         ctx.fillStyle = C.cyan;
         [[CAR_L / 2, 0], [-CAR_L / 2, 0], [0.6, -CAR_W / 2], [0.6, CAR_W / 2]].forEach(function (c) { ctx.fillRect(c[0] - 0.09, c[1] - 0.09, 0.18, 0.18); });
         ctx.restore();
     }
-
     function line(x0, y0, x1, y1) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
     function roundRect(x, y, w, h, r) {
         ctx.beginPath();
@@ -371,19 +424,22 @@
         tm.x.textContent = p.x.toFixed(2);
         tm.y.textContent = (H - p.y).toFixed(2);
         tm.th.textContent = deg.toFixed(1) + '°';
-        tm.v.textContent = (S.v).toFixed(1);
+        tm.v.textContent = S.v.toFixed(1);
         tm.gear.textContent = S.phase === 'TRACK' ? (S.dir > 0 ? 'D' : 'R') : 'P';
-        var n = S.phase === 'SCAN' ? 0 : S.phase === 'SEARCH' ? Math.floor(S.tree.length * Math.min(1, S.phaseT / 1.8)) : S.tree.length;
-        tm.nodes.textContent = n;
+        tm.nodes.textContent = S.phase === 'SCAN' ? 0 : S.phase === 'SEARCH' ? Math.floor(S.tree.length * Math.min(1, S.phaseT / 1.8)) : S.tree.length;
     }
 
     /* ---- loop ---- */
     var seed = 7 + Math.floor(Math.random() * 1000), last = 0, running = false, visible = true;
-    var DUR = { SCAN: 1.5, SEARCH: 2.0, PLAN: 0.8, PARKED: 2.2 };
+    var DUR = { SCAN: 1.5, SEARCH: 2.0, PLAN: 0.8, PARKED: 2.4 };
     var TIME_SCALE = 1.5;
+
+    function newLayout() { seed++; layout = randomLayout(seed); S = buildScenario(layout.target); }
+    function next(p) { S.phase = p; S.phaseT = 0; }
 
     function step(dt) {
         S.phaseT += dt; S.sweep += dt * 2.2;
+        if (S.flash) S.flash.t -= dt;
         if (S.phase === 'TRACK') {
             var sp = speedAt(S.s);
             S.v = sp.v * sp.dir; S.dir = sp.dir;
@@ -395,9 +451,8 @@
         if (S.phase === 'SCAN' && S.phaseT > DUR.SCAN) next('SEARCH');
         else if (S.phase === 'SEARCH' && S.phaseT > DUR.SEARCH) next('PLAN');
         else if (S.phase === 'PLAN' && S.phaseT > DUR.PLAN) next('TRACK');
-        else if (S.phase === 'PARKED' && S.phaseT > DUR.PARKED) { seed++; S = buildScenario(seed); }
+        else if (S.phase === 'PARKED' && S.phaseT > DUR.PARKED) newLayout();
     }
-    function next(p) { S.phase = p; S.phaseT = 0; }
 
     function frame(t) {
         if (!running) return;
@@ -407,17 +462,44 @@
     }
     function start() { if (running || reduceMotion) return; running = true; last = 0; requestAnimationFrame(frame); }
     function stop() { running = false; }
+    function staticFrame() { S.s = S.path.len; S.phase = 'PARKED'; S.phaseT = 0; draw(); telemetry(true); }
 
-    S = buildScenario(seed);
-    resize();
-
-    if (reduceMotion) {
-        // Static final frame: show search, path and parked car.
-        S.s = S.path.len;
-        S.phase = 'PARKED'; S.phaseT = 0; draw(); telemetry(true);
-    } else {
-        start();
+    /* ---- interaction: click a bay in the top row to re-plan ---- */
+    function slotFromEvent(e) {
+        var rect = canvas.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width * W, y = (e.clientY - rect.top) / rect.height * H;
+        if (y < TOP_Y0 || y > TOP_Y1 + 0.4) return -1;
+        var i = Math.floor((x - SLOT_X0) / SLOT_W);
+        return i >= 0 && i < SLOTS ? i : -1;
     }
+    canvas.addEventListener('click', function (e) {
+        var i = slotFromEvent(e);
+        if (i < 0) return;
+        if (i > MAX_TARGET) {
+            S.flash = { text: 'NO FEASIBLE PATH', x: slotX(i) - 2, t: 1.6 };
+            if (!running) draw();
+            return;
+        }
+        // A car parked there pulls out; the planner re-plans from the start pose.
+        layout.top[i] = null;
+        S = buildScenario(i, true);
+        if (reduceMotion) staticFrame();
+    });
+    canvas.addEventListener('mousemove', function (e) {
+        var i = slotFromEvent(e);
+        if (i !== hoverSlot) { hoverSlot = i; canvas.style.cursor = i >= 0 ? (i <= MAX_TARGET ? 'pointer' : 'not-allowed') : ''; if (!running) draw(); }
+    });
+    canvas.addEventListener('mouseleave', function () { hoverSlot = -1; canvas.style.cursor = ''; if (!running) draw(); });
+
+    var newBtn = document.getElementById('sim-new');
+    if (newBtn) newBtn.addEventListener('click', function () { newLayout(); if (reduceMotion) staticFrame(); });
+
+    document.addEventListener('themechange', function () { readColors(); if (!running) draw(); });
+
+    layout = randomLayout(seed);
+    S = buildScenario(layout.target);
+    resize();
+    if (reduceMotion) staticFrame(); else start();
 
     if ('ResizeObserver' in window) {
         new ResizeObserver(function () { resize(); if (!running) draw(); }).observe(canvas);

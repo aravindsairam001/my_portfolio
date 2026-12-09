@@ -1,0 +1,13 @@
+# This site is hosted on GitHub Pages:
+#   https://aravindsairam001.github.io/my_portfolio/
+# Any Netlify deployment of this repo permanently redirects there, so search
+# engines see one canonical site. Once the Netlify project is deleted, this
+# file can be removed.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "https://aravindsairam001.github.io/my_portfolio/:splat"
+  status = 301
+  force = true
