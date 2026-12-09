@@ -12,7 +12,7 @@
        Sign up at https://www.goatcounter.com, pick a code (e.g. "aravindsairam"),
        and put it below. Empty string = analytics off.
        Clicks on elements with data-goatcounter-click="name" are counted as events. */
-    var GOATCOUNTER_CODE = '';
+    var GOATCOUNTER_CODE = 'aravindsairam001';
 
     if (GOATCOUNTER_CODE && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) && location.protocol !== 'file:') {
         var gc = document.createElement('script');
