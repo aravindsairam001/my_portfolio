@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredient recognition: Aravind Sairam</title>
+    <meta name="description" content="A countertop vision system using YOLOv7 and Intel RealSense depth to identify ingredients and estimate nutrition in real time.">
+    <meta name="author" content="Aravind Sairam">
+    <link rel="canonical" href="https://aravindsairam001.github.io/my_portfolio/work/kitcounter/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Aravind Sairam">
+    <meta property="og:title" content="Ingredient recognition: Aravind Sairam">
+    <meta property="og:description" content="A countertop vision system using YOLOv7 and Intel RealSense depth to identify ingredients and estimate nutrition in real time.">
+    <meta property="og:url" content="https://aravindsairam001.github.io/my_portfolio/work/kitcounter/">
+    <meta property="og:image" content="https://aravindsairam001.github.io/my_portfolio/assets/img/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ingredient recognition: Aravind Sairam">
+    <meta name="twitter:description" content="A countertop vision system using YOLOv7 and Intel RealSense depth to identify ingredients and estimate nutrition in real time.">
+    <meta name="twitter:image" content="https://aravindsairam001.github.io/my_portfolio/assets/img/og-card.jpg">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+    <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <link rel="preload" href="../../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../../" class="brand" aria-label="Aravind Sairam, home">
+                <span class="brand-mark" aria-hidden="true">AS</span>
+                <span class="brand-name">Aravind Sairam</span>
+            </a>
+            <div class="header-tools">
+                <nav id="site-nav" class="site-nav" aria-label="Primary">
+                    <a href="../../#work">Work</a>
+                    <a href="../../#experience">Experience</a>
+                    <a href="../../#skills">Skills</a>
+                    <a href="../../#about">About</a>
+                    <a href="../../#contact">Contact</a>
+                    <a href="../../resume/Aravind_Sairam_Resume.pdf" class="btn btn-small" target="_blank" rel="noopener" data-goatcounter-click="cv-download-nav">CV&nbsp;↗</a>
+                </nav>
+                <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="project-top">
+            <div class="container">
+                <a class="crumb" href="../../#work">← All work</a>
+                <p class="case-meta">2023 – 2024 · Proof of concept · KitCounter AI, UK</p>
+                <h1>Real-time ingredient recognition for nutrition tracking</h1>
+                <p class="lead">A countertop vision system that identifies each ingredient as it goes into a dish and estimates its nutritional content from depth and weight, with no manual logging.</p>
+                <dl class="facts"><div><dt>Role</dt><dd>Robotics Software Developer</dd></div><div><dt>Error</dt><dd>&lt; 7%</dd></div><div><dt>Latency</dt><dd>&lt; 15 s / ingredient</dd></div><div><dt>Sensors</dt><dd>RealSense + scale</dd></div></dl>
+                <ul class="chips"><li>YOLOv7</li><li>Intel RealSense</li><li>OpenCV</li><li>Python</li><li>Custom datasets</li></ul>
+                
+                <figure class="project-hero"><div class="project-hero--schematic"><svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Schematic of a depth camera above a cooking area detecting ingredients with bounding boxes">
+                            <defs><pattern id="g-kitcounter" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs>
+                            <rect width="400" height="300" fill="url(#g-kitcounter)"/>
+                            <rect x="170" y="18" width="60" height="22" rx="4" class="sv-ego"/>
+                            <text x="200" y="33" class="sv-label sv-label--dark" text-anchor="middle">D435</text>
+                            <path d="M180 40 L70 230 L330 230 L220 40 Z" class="sv-fov-single"/>
+                            <rect x="60" y="230" width="280" height="14" rx="3" class="sv-scale"/>
+                            <text x="200" y="262" class="sv-label" text-anchor="middle">load cell · Δ 142 g</text>
+                            <rect x="96" y="160" width="70" height="62" class="sv-box"/>
+                            <text x="98" y="154" class="sv-label sv-label--accent">onion 0.94</text>
+                            <rect x="188" y="176" width="60" height="46" class="sv-box"/>
+                            <text x="190" y="170" class="sv-label sv-label--accent">tomato 0.91</text>
+                            <rect x="262" y="140" width="52" height="82" class="sv-box sv-box--alt"/>
+                            <text x="264" y="134" class="sv-label sv-label--cyan">non-food</text>
+                        </svg></div><figcaption>Illustration: the depth camera looks down on the cooking area while a scale under the board measures weight.</figcaption></figure>
+            </div>
+        </section>
+
+        <div class="container project-body">
+            <section class="block">
+                <h2 class="block-label">problem</h2>
+                <div class="block-content">
+                <p>Tracking nutrition while cooking is tedious, and people rarely weigh and log every ingredient. KitCounter AI wanted a proof of concept that does it automatically: watch the cooking area, recognise what's added, and work out how much.</p>
+                <p>The hard parts are telling food apart from hands, utensils and packaging, recognising ingredients under real kitchen conditions, and measuring quantity reliably enough to be useful.</p>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">what I built</h2>
+                <div class="block-content">
+                <ul class="bullets">
+                    <li><strong>Computer-vision algorithms</strong> for real-time food identification and differentiation using Intel RealSense depth cameras.</li>
+                    <li><strong>YOLOv7 object detection</strong> to tell food from non-food items during cooking, tuned for real-time performance.</li>
+                    <li><strong>Tabletop scale integration</strong> to capture volumetric data alongside the depth images.</li>
+                    <li>With an interdisciplinary team, a <strong>nutrient database</strong> linking measured quantities to macro- and micronutrient values.</li>
+                    <li><strong>Custom datasets</strong>, with testing across varied cooking environments.</li>
+                </ul>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">architecture</h2>
+                <div class="block-content">
+                <figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 900 290" role="img" aria-label="KitCounter ingredient recognition pipeline"><defs><marker id="ah-kc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="dg-edge" d="M785.0 100 V144.0 H785.0 V188" marker-end="url(#ah-kc)"/><path class="dg-edge" d="M325.0 100 V144.0 H325.0 V188" marker-end="url(#ah-kc)"/><path class="dg-edge" d="M410 220.0 H549.0 V220.0 H688" marker-end="url(#ah-kc)"/><path class="dg-edge" d="M190 220.0 H214.0 V220.0 H238" marker-end="url(#ah-kc)"/><path class="dg-edge" d="M630 70.0 H659.0 V70.0 H688" marker-end="url(#ah-kc)"/><path class="dg-edge" d="M410 70.0 H434.0 V70.0 H458" marker-end="url(#ah-kc)"/><path class="dg-edge" d="M190 70.0 H214.0 V70.0 H238" marker-end="url(#ah-kc)"/><g class="dg-node dg-node--cyan"><rect x="20" y="40" width="170" height="60" rx="8"/><text class="dg-title" x="34" y="66.0">RealSense</text><text class="dg-sub" x="34" y="84.0">colour + depth</text></g><g class="dg-node dg-node--accent"><rect x="240" y="40" width="170" height="60" rx="8"/><text class="dg-title" x="254" y="66.0">YOLOv7</text><text class="dg-sub" x="254" y="84.0">food / non-food</text></g><g class="dg-node dg-node--accent"><rect x="460" y="40" width="170" height="60" rx="8"/><text class="dg-title" x="474" y="66.0">Identification</text><text class="dg-sub" x="474" y="84.0">ingredient</text></g><g class="dg-node"><rect x="690" y="40" width="190" height="60" rx="8"/><text class="dg-title" x="704" y="66.0">Nutrient database</text><text class="dg-sub" x="704" y="84.0">macro + micro</text></g><g class="dg-node dg-node--cyan"><rect x="20" y="190" width="170" height="60" rx="8"/><text class="dg-title" x="34" y="216.0">Tabletop scale</text><text class="dg-sub" x="34" y="234.0">weight</text></g><g class="dg-node dg-node--accent"><rect x="240" y="190" width="170" height="60" rx="8"/><text class="dg-title" x="254" y="216.0">Quantity</text><text class="dg-sub" x="254" y="234.0">volume + weight</text></g><g class="dg-node"><rect x="690" y="190" width="190" height="60" rx="8"/><text class="dg-title" x="704" y="216.0">Nutrition</text><text class="dg-sub" x="704" y="234.0">per ingredient</text></g></svg></div><figcaption>Pipeline: detections from the depth camera and readings from the scale come together to produce per-ingredient nutrition.</figcaption></figure>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">results</h2>
+                <div class="block-content">
+                <div class="results"><div class="result"><strong>&lt; 7%</strong><span>margin of error in food identification and differentiation</span></div><div class="result"><strong>&lt; 15 s</strong><span>response time per added ingredient</span></div><div class="result"><strong>Varied</strong><span>cooking environments used for testing</span></div></div>
+                </div>
+            </section>
+            <!--
+            MEDIA: add a demo video or GIF here when available, e.g.
+            <section class="block">
+                <h2 class="block-label">demo</h2>
+                <div class="block-content">
+                    <figure class="project-hero"><video src="../../assets/video/kitcounter.mp4" controls muted playsinline preload="metadata" poster="../../assets/img/kitcounter-poster.webp"></video><figcaption>Caption</figcaption></figure>
+                </div>
+            </section>
+            -->
+
+            <nav class="pager" aria-label="More projects">
+                <a href="../auto-parking/"><span>← previous</span><strong>Automated parking & surround view</strong></a>
+                <a href="../slam-search-rescue/"><span>next →</span><strong>Multi-robot SLAM search & rescue</strong></a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Aravind Sairam</p>
+            <p class="mono">hand-built · no frameworks · <a href="#main">back to top ↑</a></p>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
