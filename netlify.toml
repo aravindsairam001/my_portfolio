@@ -1,10 +1,12 @@
-# Hosted on Netlify at https://aravindsairam.com (primary domain).
-# Static site: no build step, publish the repo root. Netlify serves 404.html
-# for unknown paths and redirects the *.netlify.app subdomain to the primary domain.
+# The site is served from two hosts, built from this same repo:
+#   https://aravindsairam.netlify.app/          (primary: canonical URLs point here)
+#   https://aravindsairam001.github.io/my_portfolio/   (GitHub Pages mirror)
+# No build step: publish the repo root.
 [build]
   publish = "."
 
-# Old GitHub Pages paths (/my_portfolio/...) → new root paths
+# GitHub Pages serves the site under /my_portfolio/, Netlify at the root.
+# Map those paths (used by links and by 404.html's assets) to the root.
 [[redirects]]
   from = "/my_portfolio/*"
   to = "/:splat"
