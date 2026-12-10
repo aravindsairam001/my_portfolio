@@ -362,6 +362,54 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sv-label--accent { fill: var(--accent); }
 .sv-label--cyan { fill: var(--cyan); }
 
+/* additional schematic parts (project illustrations) */
+.schematic--mini { max-height: none; height: 100%; }
+.sv-wall { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: square; }
+.sv-fill { fill: var(--panel-2); stroke: var(--line-strong); stroke-width: 1; }
+.sv-ink { fill: none; stroke: var(--line-strong); stroke-width: 1.25; }
+.sv-free { fill: var(--cyan-soft); }
+.sv-scan { fill: var(--cyan-soft); stroke: var(--cyan-line); stroke-width: 1; }
+.sv-robot { fill: var(--cyan); }
+.sv-heading { stroke: var(--bg); stroke-width: 2.5; stroke-linecap: round; }
+.sv-frontier { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.sv-person, .sv-stick { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; opacity: .7; }
+.sv-person circle { fill: var(--text); }
+.sv-water { fill: none; stroke: var(--cyan-line); stroke-width: 1.5; stroke-dasharray: 10 6; }
+.sv-mesh { fill: none; stroke: var(--cyan); stroke-width: 1; opacity: .7; }
+.sv-drone { fill: none; stroke: var(--muted); stroke-width: 2; }
+.sv-drone circle { stroke-dasharray: 5 4; stroke-width: 1.5; }
+.sv-cam-dot { fill: var(--cyan); }
+.sv-link { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.sv-basin { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.sv-arm { fill: none; stroke: var(--muted); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.sv-joint circle { fill: var(--panel); stroke: var(--cyan); stroke-width: 2.5; }
+.sv-waves { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-linecap: round; }
+.sv-chart { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.sv-threshold { fill: none; stroke: var(--err); stroke-width: 1; stroke-dasharray: 3 3; }
+.sv-glass { fill: rgba(26, 18, 3, 0.55); }
+.sv-bay-dark { fill: none; stroke: rgba(26, 18, 3, 0.55); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.sv-chip { fill: #1a1203; }
+.sv-label--chip { fill: var(--accent-fill); font-weight: 500; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .sv-spin { transform-box: view-box; animation: sv-spin 3.2s linear infinite; }
+    .sv-spin--rev { animation-direction: reverse; animation-duration: 4.1s; }
+    .sv-spin-self { transform-box: fill-box; transform-origin: center; animation: sv-spin .9s linear infinite; }
+    .sv-dash { animation: sv-dash 1s linear infinite; }
+    .sv-float { animation: sv-float 7s ease-in-out infinite alternate; }
+    .sv-waves path { animation: sv-pulse 1.8s ease-in-out infinite; }
+    .sv-waves path:nth-child(2) { animation-delay: .25s; }
+    .sv-waves path:nth-child(3) { animation-delay: .5s; }
+}
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+@keyframes sv-dash { to { stroke-dashoffset: -20; } }
+@keyframes sv-float { from { transform: translateX(0); } to { transform: translateX(250px); } }
+@keyframes sv-pulse { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+/* mini cards: illustration area */
+.mini-media { aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); background: var(--sim-bg); padding: 10px; }
+.mini-media svg { width: 100%; height: 100%; display: block; }
+
 /* chips */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li { font: 400 12.5px/1 var(--mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
@@ -406,7 +454,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; }
 .about-copy { color: var(--muted); font-size: 17px; }
 .about-copy p + p { margin-top: 16px; }
-.portrait { float: left; width: 120px; height: 120px; object-fit: cover; object-position: 50% 15%; border-radius: 10px; border: 1px solid var(--line); margin: 4px 24px 12px 0; }
+.portrait { float: left; width: 148px; height: 148px; object-fit: cover; object-position: 50% 30%; border-radius: 10px; border: 1px solid var(--line); margin: 4px 24px 12px 0; }
+@media (max-width: 560px) { .portrait { float: none; display: block; width: 132px; height: 132px; margin: 0 0 20px; } }
 .about-side { padding-top: 6px; }
 .side-title { font: 500 13px/1 var(--mono); color: var(--accent); margin-bottom: 16px; }
 .side-title:not(:first-child) { margin-top: 40px; }

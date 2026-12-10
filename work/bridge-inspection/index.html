@@ -59,7 +59,32 @@
                 <dl class="facts"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Input</dt><dd>Drone video</dd></div><div><dt>Model</dt><dd>YOLOv8-seg</dd></div><div><dt>Output</dt><dd>Annotated 3D mesh</dd></div></dl>
                 <ul class="chips"><li>YOLOv8</li><li>Photogrammetry</li><li>3D visualisation</li><li>Python</li></ul>
                 <div class="case-links" style="margin-top:24px"><a class="case-link" href="https://github.com/aravindsairam001/project_bridge" target="_blank" rel="noopener" data-goatcounter-click="github-bridge">View code on GitHub ↗</a></div>
-                <figure class="project-hero"><img src="../../assets/img/bridge.webp" alt="Drone inspecting a bridge with a 3D mesh highlighting defects" width="1400" height="764"><figcaption>Concept image: drone capture alongside the reconstructed bridge mesh with defects highlighted.</figcaption></figure>
+                <figure class="project-hero"><div class="project-hero--schematic"><svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Schematic of a drone surveying a bridge, with a reconstructed mesh and detected defects"><defs><pattern id="g-bridge-inspection" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="300" fill="url(#g-bridge-inspection)"/>
+<path class="sv-water" d="M0 272 H400"/>
+<g class="sv-fill">
+  <rect x="104" y="200" width="20" height="72"/><rect x="284" y="200" width="20" height="72"/>
+  <rect x="16" y="186" width="368" height="14" rx="2"/>
+</g>
+<g class="sv-ink">
+  <path d="M114 186 V96 M294 186 V96"/>
+  <path d="M114 100 L40 186 M114 100 L66 186 M114 100 L90 186 M114 100 L138 186 M114 100 L162 186 M114 100 L188 186"/>
+  <path d="M294 100 L220 186 M294 100 L246 186 M294 100 L270 186 M294 100 L318 186 M294 100 L342 186 M294 100 L368 186"/>
+</g>
+<path class="sv-mesh" d="M20 186 L38 200 L56 186 L74 200 L92 186 L110 200 L128 186 L146 200 L164 186 L182 200 L200 186 L218 200 L236 186 L254 200 L272 186 L290 200 L308 186 L326 200 L344 186 L362 200 L380 186"/>
+<rect class="sv-box" x="146" y="196" width="34" height="16"/>
+<text x="146" y="226" class="sv-label sv-label--accent">defect 0.82</text>
+<rect class="sv-box" x="282" y="226" width="24" height="26"/>
+<text x="312" y="244" class="sv-label sv-label--accent">defect 0.77</text>
+<g class="sv-float">
+  <path class="sv-fov-single" d="M62 66 L36 182 L88 182 Z"/>
+  <g class="sv-drone">
+    <path d="M44 56 L80 72 M80 56 L44 72"/>
+    <circle cx="44" cy="56" r="8"/><circle cx="80" cy="56" r="8"/><circle cx="44" cy="72" r="8"/><circle cx="80" cy="72" r="8"/>
+  </g>
+  <rect x="54" y="58" width="16" height="12" rx="3" class="sv-ego"/>
+</g>
+<text x="20" y="292" class="sv-label">drone video → photogrammetry mesh → defects on the mesh</text>
+</svg></div><figcaption>Illustration: the drone surveys the bridge, and defects found in the images are placed on the 3D mesh.</figcaption></figure>
             </div>
         </section>
 
