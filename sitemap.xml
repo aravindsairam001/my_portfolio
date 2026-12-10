@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://aravindsairam001.github.io/my_portfolio/</loc>
-        <lastmod>2026-12-09</lastmod>
+        <loc>https://aravindsairam.netlify.app/</loc>
+        <lastmod>2026-12-10</lastmod>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://aravindsairam001.github.io/my_portfolio/work/auto-parking/</loc>
-        <lastmod>2026-12-09</lastmod>
+        <loc>https://aravindsairam.netlify.app/work/auto-parking/</loc>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://aravindsairam001.github.io/my_portfolio/work/kitcounter/</loc>
-        <lastmod>2026-12-09</lastmod>
+        <loc>https://aravindsairam.netlify.app/work/kitcounter/</loc>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://aravindsairam001.github.io/my_portfolio/work/slam-search-rescue/</loc>
-        <lastmod>2026-12-09</lastmod>
+        <loc>https://aravindsairam.netlify.app/work/slam-search-rescue/</loc>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://aravindsairam001.github.io/my_portfolio/work/bridge-inspection/</loc>
-        <lastmod>2026-12-09</lastmod>
+        <loc>https://aravindsairam.netlify.app/work/bridge-inspection/</loc>
+        <lastmod>2026-12-10</lastmod>
         <priority>0.8</priority>
     </url>
 </urlset>

@@ -2,7 +2,9 @@
 
 Personal site for Aravind Sairam, robotics software engineer (perception and planning for automated parking, SLAM, computer vision).
 
-**Live:** https://aravindsairam001.github.io/my_portfolio/ (GitHub Pages is the only host)
+**Live:** https://aravindsairam.netlify.app/ (primary, Netlify) · mirror on GitHub Pages: https://aravindsairam001.github.io/my_portfolio/
+
+Both hosts deploy automatically from `main`. Canonical URLs, the sitemap and social previews use the Netlify address.
 
 ## Design
 
@@ -17,14 +19,14 @@ There are no frameworks, build step or third-party requests on page load. Fonts 
 ```
 index.html                  # homepage: hero, work, experience, skills, about, contact
 work/<project>/index.html   # case-study pages (problem → what I built → architecture → results)
-404.html                    # themed not-found page (uses absolute /my_portfolio/ paths)
+404.html                    # themed not-found page (uses /my_portfolio/ paths; Netlify redirects them to the root)
 assets/css/style.css        # all styles; design tokens and both themes at the top
 assets/js/main.js           # theme, nav, reveal, contact form, analytics loader, planner simulation
 assets/fonts/               # Inter + JetBrains Mono (SIL OFL, licences included)
 assets/img/                 # WebP images + og-card.jpg (1200×630 link preview)
 resume/                     # CV served by the "CV" / "Download CV" links
 Certifications/             # certificate files linked from the About section
-netlify.toml                # 301-redirects any Netlify deploy to GitHub Pages
+netlify.toml                # Netlify config: publish root, map /my_portfolio/* to /
 ```
 
 ## Editing
