@@ -1,13 +1,11 @@
-# This site is hosted on GitHub Pages:
-#   https://aravindsairam001.github.io/my_portfolio/
-# Any Netlify deployment of this repo permanently redirects there, so search
-# engines see one canonical site. Once the Netlify project is deleted, this
-# file can be removed.
+# Hosted on Netlify at https://aravindsairam.com (primary domain).
+# Static site: no build step, publish the repo root. Netlify serves 404.html
+# for unknown paths and redirects the *.netlify.app subdomain to the primary domain.
 [build]
   publish = "."
 
+# Old GitHub Pages paths (/my_portfolio/...) → new root paths
 [[redirects]]
-  from = "/*"
-  to = "https://aravindsairam001.github.io/my_portfolio/:splat"
+  from = "/my_portfolio/*"
+  to = "/:splat"
   status = 301
-  force = true
