@@ -12,6 +12,8 @@ The theme is an engineering console. It has a dark graphite palette by default a
 
 The hero is a small in-browser simulation of an auto-park manoeuvre: a lidar scan, a best-first search over motion primitives, then a reverse perpendicular park. Visitors can click a bay in the top row to re-plan. It pauses when off-screen and shows a static frame for visitors who prefer reduced motion.
 
+Small touches add motion around the content: on wide screens a parking-lane page map on the right plans a path to whichever section you pick and drives there as the page scrolls; section labels type themselves out; figures count up; project cards tilt toward the cursor. The Lab page holds the larger experiments. All motion is off for visitors who prefer reduced motion.
+
 There are no frameworks, build step or third-party requests on page load. Fonts are self-hosted so the site also loads on networks that block Google Fonts.
 
 ## Structure
@@ -19,9 +21,12 @@ There are no frameworks, build step or third-party requests on page load. Fonts 
 ```
 index.html                  # homepage: hero, work, experience, skills, about, contact
 work/<project>/index.html   # case-study pages (problem → what I built → architecture → results)
+lab/index.html              # showcase: wind tunnel, lidar scan, surround-view boot, SLAM-built page
 404.html                    # themed not-found page (uses /my_portfolio/ paths; Netlify redirects them to the root)
 assets/css/style.css        # all styles; design tokens and both themes at the top
 assets/js/main.js           # theme, nav, reveal, contact form, analytics loader, planner simulation
+assets/js/touches.js        # page-map planner, typed section labels, count-up figures, card tilt
+assets/js/lab.js            # the four lab demos (canvas, no libraries)
 assets/fonts/               # Inter + JetBrains Mono (SIL OFL, licences included)
 assets/img/                 # WebP images + og-card.jpg (1200×630 link preview)
 resume/                     # CV served by the "CV" / "Download CV" links
