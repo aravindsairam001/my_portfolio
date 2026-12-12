@@ -599,7 +599,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     .pm-bay { pointer-events: all; cursor: pointer; }
     .pm-bay rect { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.5; transition: stroke .2s, fill .2s; }
     .pm-bay:hover rect, .pm-bay.is-target rect { stroke: var(--accent); fill: var(--accent-soft); }
-    .pm-label { font: 500 11px var(--mono); fill: var(--muted); text-anchor: end; opacity: 0; transition: opacity .15s; }
+    .pm-label { font: 500 11px var(--mono); fill: var(--muted); text-anchor: end; opacity: 0; transition: opacity .15s; pointer-events: none; }
     .pm-bay:hover .pm-label, .pm-bay.is-target .pm-label { opacity: 1; }
     .pm-path { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0; transition: opacity .3s; }
     .pagemap.is-planning .pm-path { opacity: 1; }
