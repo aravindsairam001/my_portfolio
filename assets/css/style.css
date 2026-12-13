@@ -606,32 +606,3 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     .pm-car rect { fill: var(--accent-fill); }
     .pm-car .pm-glass { fill: var(--accent-ink); opacity: .55; }
 }
-
-/* ---------- lab page ---------- */
-.lab-hero { padding: 72px 0 8px; }
-.lab-hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
-.lab-hero .lead { margin: 18px 0 0; }
-.lab-toc { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
-.lab-toc a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; }
-.lab-toc a:hover { border-color: var(--accent); }
-.lab-demo { padding: 56px 0; }
-.lab-demo + .lab-demo { border-top: 1px solid var(--line-soft); }
-.lab-head { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
-.lab-head > div { max-width: 640px; }
-.lab-head h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-.lab-head p:not(.section-index) { color: var(--muted); margin-top: 10px; }
-.lab-stage { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--sim-bg); box-shadow: var(--shadow); }
-.lab-stage canvas { display: block; width: 100%; height: clamp(320px, 44vw, 500px); touch-action: pan-y; }
-#lab-wind canvas { height: clamp(240px, 34vw, 400px); }
-.lab-note { margin-top: 14px; font-size: 14px; color: var(--faint); max-width: 70ch; }
-.lab-note a { color: var(--muted); }
-.lab-bays { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 14px; }
-.lab-bays a { color: var(--accent); }
-
-@media (prefers-reduced-motion: no-preference) {
-    .scan-ready .scan-in { clip-path: inset(0 0 100% 0); }
-    .scan-ready .scan-in.scanned { animation: scan-in 1s cubic-bezier(.3, .7, .3, 1) forwards; }
-    .scan-ready .scan-in.scanned::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); pointer-events: none; animation: scan-line 1s cubic-bezier(.3, .7, .3, 1) forwards; }
-}
-@keyframes scan-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes scan-line { 0% { top: 0; opacity: 1; } 92% { opacity: 1; } 100% { top: calc(100% - 2px); opacity: 0; } }
