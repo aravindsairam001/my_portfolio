@@ -516,3 +516,33 @@
         if (document.hidden) stop(); else if (visible) start();
     });
 })();
+
+/* ---------- project videos: play muted while on screen, unless the visitor prefers reduced motion ---------- */
+(function () {
+    'use strict';
+    var vids = document.querySelectorAll('video[data-autoplay]');
+    if (!vids.length) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+        vids.forEach(function (v) { v.controls = true; v.loop = false; });
+        return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+            var v = en.target;
+            v._inview = en.isIntersecting;
+            if (en.isIntersecting && !v._userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            else if (!en.isIntersecting && !v.paused) { v._autoPause = true; v.pause(); }
+        });
+    }, { threshold: 0.35 });
+    vids.forEach(function (v) {
+        v.muted = true;
+        // a pause from the controls while on screen sticks; our own pauses (scrolled away, tab hidden) don't
+        v.addEventListener('pause', function () {
+            if (v._autoPause || document.hidden || !v._inview) { v._autoPause = false; return; }
+            v._userPaused = true;
+        });
+        v.addEventListener('play', function () { v._userPaused = false; });
+        obs.observe(v);
+    });
+})();

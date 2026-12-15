@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3pi+ line follower: Aravind Sairam</title>
+    <meta name="description" content="A Pololu 3pi+ that follows a broken line course and drives back to its start, plus an experiment mapping shades of grey to motor speed with its IR sensors.">
+    <meta name="author" content="Aravind Sairam">
+    <link rel="canonical" href="https://aravindsairam.netlify.app/work/line-follower/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Aravind Sairam">
+    <meta property="og:title" content="3pi+ line follower: Aravind Sairam">
+    <meta property="og:description" content="A Pololu 3pi+ that follows a broken line course and drives back to its start, plus an experiment mapping shades of grey to motor speed with its IR sensors.">
+    <meta property="og:url" content="https://aravindsairam.netlify.app/work/line-follower/">
+    <meta property="og:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3pi+ line follower: Aravind Sairam">
+    <meta name="twitter:description" content="A Pololu 3pi+ that follows a broken line course and drives back to its start, plus an experiment mapping shades of grey to motor speed with its IR sensors.">
+    <meta name="twitter:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+    <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <link rel="preload" href="../../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../../" class="brand" aria-label="Aravind Sairam, home">
+                <span class="brand-mark" aria-hidden="true">AS</span>
+                <span class="brand-name">Aravind Sairam</span>
+            </a>
+            <div class="header-tools">
+                <nav id="site-nav" class="site-nav" aria-label="Primary">
+                    <a href="../../#work">Work</a>
+                    <a href="../../#experience">Experience</a>
+                    <a href="../../#skills">Skills</a>
+                    <a href="../../#about">About</a>
+                    <a href="../../#contact">Contact</a>
+                    <a href="../../resume/Aravind_Sairam_Resume.pdf" class="btn btn-small" target="_blank" rel="noopener" data-goatcounter-click="cv-download-nav">CV&nbsp;↗</a>
+                </nav>
+                <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="project-top">
+            <div class="container">
+                <a class="crumb" href="../../#work">← All work</a>
+                <p class="case-meta">2022 – 2023 · MSc coursework · Robotic Systems, University of Bristol</p>
+                <h1>Line following and grey-band speed control on a Pololu 3pi+</h1>
+                <p class="lead">Two pieces of work on the same small robot. The 3pi+ follows a line course with gaps and corners and then makes its own way back to the start. A follow-up experiment tested how many shades of grey its IR sensors can tell apart, so a warehouse path could encode where to drive fast and where to slow down.</p>
+                <dl class="facts"><div><dt>Robot</dt><dd>Pololu 3pi+ 32U4</dd></div><div><dt>Sensors</dt><dd>IR reflectance + encoders</dd></div><div><dt>Shades</dt><dd>5 reliable, 10 harder</dd></div><div><dt>Team</dt><dd>2 students</dd></div></dl>
+                <ul class="chips"><li>Embedded C++</li><li>Line following</li><li>Odometry</li><li>IR sensing</li><li>Regression</li><li>Experiment design</li></ul>
+                
+                <figure class="project-hero"><video src="../../assets/video/line-follower.mp4" poster="../../assets/img/line-follower-poster.webp" width="960" height="360" muted loop playsinline controls preload="none" data-autoplay></video><figcaption>The 3pi+ running the course and coming back home (sped up 4×).</figcaption></figure>
+            </div>
+        </section>
+
+        <div class="container project-body">
+            <section class="block">
+                <h2 class="block-label">problem</h2>
+                <div class="block-content">
+                <p>Line following is the simplest form of guided navigation, and the one many warehouse robots still use. The course has gaps, sharp corners and curves, so the robot has to recover the line when it loses it and know when it has reached the end.</p>
+                <p>The follow-up question: if the line itself is printed in shades of grey, can a robot read speed limits straight off the floor, fast on empty runs and slow where it handles goods? That depends on how finely the cheap IR sensors can separate shades.</p>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">what I built</h2>
+                <div class="block-content">
+                <ul class="bullets">
+                    <li><strong>Line following</strong> from the reflectance sensors, with steering from the weighted line-position error.</li>
+                    <li><strong>Gap and corner handling</strong>, then a return to the start position at the end of the course.</li>
+                    <li>An <strong>experiment on five and ten shades of grey</strong> (#000000 to #FFFFFF), five trials each under fixed lighting, recording the sensor decay times.</li>
+                    <li>Compared <strong>manual range classification</strong> with <strong>linear and quadratic regression</strong> for mapping decay time to shade, then mapped each shade to a motor speed.</li>
+                    <li>Tested the effect of <strong>ambient light</strong> with the IR emitter off.</li>
+                </ul>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">architecture</h2>
+                <div class="block-content">
+                <figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 900 250" role="img" aria-label="Pololu 3pi+ line following and grey-band speed control"><defs><marker id="ah-lf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="dg-edge" d="M802.0 100 V134.0 H802.0 V168" marker-end="url(#ah-lf)"/><path class="dg-edge" d="M528 200.0 H626.0 V102" marker-end="url(#ah-lf)"/><path class="dg-edge" d="M98.0 100 V134.0 H274.0 V168" marker-end="url(#ah-lf)"/><path class="dg-edge" d="M352 200.0 H361.0 V200.0 H370" marker-end="url(#ah-lf)"/><path class="dg-edge" d="M704 70.0 H713.0 V70.0 H722" marker-end="url(#ah-lf)"/><path class="dg-edge" d="M528 70.0 H537.0 V70.0 H546" marker-end="url(#ah-lf)"/><path class="dg-edge" d="M352 70.0 H361.0 V70.0 H370" marker-end="url(#ah-lf)"/><path class="dg-edge" d="M176 70.0 H185.0 V70.0 H194" marker-end="url(#ah-lf)"/><g class="dg-node dg-node--cyan"><rect x="20" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="34" y="66.0">IR line sensors</text><text class="dg-sub" x="34" y="84.0">5 × reflectance</text></g><g class="dg-node dg-node--accent"><rect x="196" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="210" y="66.0">Line position</text><text class="dg-sub" x="210" y="84.0">weighted error</text></g><g class="dg-node dg-node--accent"><rect x="372" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="386" y="66.0">Steering control</text><text class="dg-sub" x="386" y="84.0">differential drive</text></g><g class="dg-node"><rect x="548" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="562" y="66.0">Motors</text><text class="dg-sub" x="562" y="84.0">gear-train</text></g><g class="dg-node dg-node--cyan"><rect x="724" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="738" y="66.0">Encoders</text><text class="dg-sub" x="738" y="84.0">odometry</text></g><g class="dg-node dg-node--accent"><rect x="196" y="170" width="156" height="60" rx="8"/><text class="dg-title" x="210" y="196.0">Grey-band class</text><text class="dg-sub" x="210" y="214.0">decay → shade</text></g><g class="dg-node dg-node--accent"><rect x="372" y="170" width="156" height="60" rx="8"/><text class="dg-title" x="386" y="196.0">Speed map</text><text class="dg-sub" x="386" y="214.0">shade → speed</text></g><g class="dg-node"><rect x="724" y="170" width="156" height="60" rx="8"/><text class="dg-title" x="738" y="196.0">Return home</text><text class="dg-sub" x="738" y="214.0">pose estimate</text></g></svg></div><figcaption>Control flow: the same IR sensors drive steering and, in the experiment, the grey-band speed map; encoders give the pose for the return home.</figcaption></figure>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">results</h2>
+                <div class="block-content">
+                <div class="results"><div class="result"><strong>5 / 5</strong><span>shades of grey classified correctly with manual ranges</span></div><div class="result"><strong>10</strong><span>shades tested: regression close, manual ranges unreliable</span></div><div class="result"><strong>Quadratic</strong><span>regression fit better than linear for five shades</span></div></div><p>With five shades, manual classification separated every shade correctly and drove the speed control best; quadratic regression fit the data better than linear. At ten shades the readings overlapped too much for reliable manual ranges, though regression still came close. With the emitter off, ambient room light was too weak and the sensors timed out; a flashlight fixed it, which showed how much the result depends on controlled lighting.</p>
+                </div>
+            </section>
+            <!--
+            MEDIA: add a demo video or GIF here when available, e.g.
+            <section class="block">
+                <h2 class="block-label">demo</h2>
+                <div class="block-content">
+                    <figure class="project-hero"><video src="../../assets/video/line-follower.mp4" controls muted playsinline preload="metadata" poster="../../assets/img/line-follower-poster.webp"></video><figcaption>Caption</figcaption></figure>
+                </div>
+            </section>
+            -->
+
+            <nav class="pager" aria-label="More projects">
+                <a href="../bridge-inspection/"><span>← previous</span><strong>Drone bridge-defect detection</strong></a>
+                <a href="../apple-counting/"><span>next →</span><strong>Apple counting in orchards</strong></a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Aravind Sairam</p>
+            <p class="mono">hand-built · no frameworks · <a href="#main">back to top ↑</a></p>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js" defer></script>
+    <script src="../../assets/js/touches.js" defer></script>
+</body>
+</html>
