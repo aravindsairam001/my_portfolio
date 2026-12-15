@@ -68,8 +68,8 @@
     }
     document.querySelectorAll('.facts dd, .result strong').forEach(function (el) {
         var m = el.textContent.match(NUM);
-        // skip years and anything that isn't a measurement
-        if (m && !/^(19|20)\d\d$/.test(m[1])) countObs.observe(el);
+        // skip years, and numbers inside names (e.g. "SIM900A"): only count a figure that leads the text
+        if (m && m.index <= 2 && !/^(19|20)\d\d$/.test(m[1])) countObs.observe(el);
     });
 
     /* ---------- cards tilt toward the cursor ---------- */

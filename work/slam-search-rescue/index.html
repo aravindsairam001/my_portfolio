@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multi-robot SLAM search & rescue: Aravind Sairam</title>
-    <meta name="description" content="A dual-robot ROS system that maps an unknown office with SLAM, finds people with Darknet detection, and scales to a 20-TurtleBot swarm in simulation.">
+    <meta name="description" content="A ROS system where a Husky maps an unknown office with SLAM, then a fleet of 20 TurtleBots uses the map to find people with YOLOv4-tiny and guide them to the nearest exit.">
     <meta name="author" content="Aravind Sairam">
     <link rel="canonical" href="https://aravindsairam.netlify.app/work/slam-search-rescue/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Aravind Sairam">
     <meta property="og:title" content="Multi-robot SLAM search & rescue: Aravind Sairam">
-    <meta property="og:description" content="A dual-robot ROS system that maps an unknown office with SLAM, finds people with Darknet detection, and scales to a 20-TurtleBot swarm in simulation.">
+    <meta property="og:description" content="A ROS system where a Husky maps an unknown office with SLAM, then a fleet of 20 TurtleBots uses the map to find people with YOLOv4-tiny and guide them to the nearest exit.">
     <meta property="og:url" content="https://aravindsairam.netlify.app/work/slam-search-rescue/">
     <meta property="og:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Multi-robot SLAM search & rescue: Aravind Sairam">
-    <meta name="twitter:description" content="A dual-robot ROS system that maps an unknown office with SLAM, finds people with Darknet detection, and scales to a 20-TurtleBot swarm in simulation.">
+    <meta name="twitter:description" content="A ROS system where a Husky maps an unknown office with SLAM, then a fleet of 20 TurtleBots uses the map to find people with YOLOv4-tiny and guide them to the nearest exit.">
     <meta name="twitter:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
     <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
@@ -53,37 +53,13 @@
         <section class="project-top">
             <div class="container">
                 <a class="crumb" href="../../#work">← All work</a>
-                <p class="case-meta">2023 · MSc research · University of Bristol</p>
+                <p class="case-meta">2023 · MSc dissertation · University of Bristol &amp; UWE</p>
                 <h1>Multi-robot SLAM for autonomous search &amp; rescue</h1>
-                <p class="lead">A dual-robot system that explores an unknown office, builds and merges maps, and locates people. It was evaluated against mapless navigation and scaled to a 20-robot swarm in simulation.</p>
-                <dl class="facts"><div><dt>Context</dt><dd>MSc Robotics</dd></div><div><dt>Rescue success</dt><dd>78%</dd></div><div><dt>Improvement</dt><dd>+10%</dd></div><div><dt>Swarm</dt><dd>20 TurtleBots</dd></div></dl>
-                <ul class="chips"><li>ROS</li><li>SLAM</li><li>Gazebo</li><li>RViz</li><li>Path planning</li><li>OpenCV</li><li>Darknet / YOLO</li></ul>
+                <p class="lead">My MSc dissertation: a two-stage robot team for search and rescue in a simulated office. A Clearpath <strong>Husky</strong> explores and builds the map with SLAM; the map is then shared with <strong>20 TurtleBots</strong> that localise in it, search the building, detect people and guide them to the nearest exit.</p>
+                <dl class="facts"><div><dt>Context</dt><dd>MSc Robotics dissertation</dd></div><div><dt>Detection rate</dt><dd>95%</dd></div><div><dt>Recovery</dt><dd>90%</dd></div><div><dt>Robots</dt><dd>1 Husky + 20 TurtleBots</dd></div></dl>
+                <ul class="chips"><li>ROS Noetic</li><li>SLAM</li><li>move_base</li><li>AMCL</li><li>A*</li><li>Gazebo</li><li>RViz</li><li>YOLOv4-tiny</li><li>OpenCV DNN</li></ul>
                 <div class="case-links" style="margin-top:24px"><a class="case-link" href="https://github.com/aravindsairam001/dual_robot_search_and_rescue" target="_blank" rel="noopener" data-goatcounter-click="github-slam">View code on GitHub ↗</a></div>
-                <figure class="project-hero"><div class="project-hero--schematic"><svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Top-down schematic of two robots mapping an office with lidar and detecting a person"><defs><pattern id="g-slam-search-rescue" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="300" fill="url(#g-slam-search-rescue)"/>
-<path class="sv-free" d="M24 124 H156 V266 H24 Z M164 24 H376 V146 H164 Z M164 154 H266 V266 H164 Z"/>
-<g class="sv-wall">
-  <rect x="20" y="20" width="360" height="250"/>
-  <path d="M160 20 V88 M160 120 V270 M20 120 H58 M92 120 H160 M160 150 H218 M250 150 H380 M270 150 V270"/>
-</g>
-<g class="sv-fill">
-  <rect x="38" y="40" width="54" height="30" rx="3"/><rect x="104" y="40" width="40" height="30" rx="3"/>
-  <rect x="196" y="56" width="62" height="30" rx="3"/><rect x="300" y="190" width="54" height="44" rx="3"/>
-</g>
-<path class="sv-path" d="M60 252 C 66 226, 78 206, 95 196"/>
-<path class="sv-path" d="M352 40 C 340 64, 322 84, 302 96"/>
-<path class="sv-frontier" d="M266 156 V264"/>
-<text x="274" y="262" class="sv-label sv-label--cyan">frontier</text>
-<g class="sv-spin" style="transform-origin:95px 195px"><path class="sv-scan" d="M95 195 L160 158 A75 75 0 0 1 160 232 Z"/></g>
-<g class="sv-spin sv-spin--rev" style="transform-origin:302px 96px"><path class="sv-scan" d="M302 96 L237 59 A75 75 0 0 0 237 133 Z"/></g>
-<circle class="sv-robot" cx="95" cy="195" r="9"/><path class="sv-heading" d="M95 195 L106 189"/>
-<circle class="sv-robot" cx="302" cy="96" r="9"/><path class="sv-heading" d="M302 96 L291 102"/>
-<text x="98" y="190" class="sv-label sv-label--cyan">robot_1</text>
-<text x="276" y="124" class="sv-label sv-label--cyan">robot_2</text>
-<g class="sv-person"><circle cx="198" cy="226" r="5"/><rect x="205" y="222" width="28" height="8" rx="4"/></g>
-<rect class="sv-box" x="188" y="211" width="54" height="27"/>
-<text x="188" y="205" class="sv-label sv-label--accent">person 0.87</text>
-<text x="20" y="292" class="sv-label">2× TurtleBot · SLAM · map merge · person detection</text>
-</svg></div><figcaption>Illustration: two robots explore the office, share their maps and flag a person for rescue.</figcaption></figure>
+                <figure class="project-hero"><video src="../../assets/video/slam-husky.mp4" poster="../../assets/img/slam-husky-poster.webp" width="1280" height="646" muted loop playsinline controls preload="none" data-autoplay></video><figcaption>Husky mapping the simulated office: Gazebo on the left, the occupancy map building up in RViz on the right.</figcaption></figure>
             </div>
         </section>
 
@@ -92,31 +68,31 @@
                 <h2 class="block-label">problem</h2>
                 <div class="block-content">
                 <p>After an incident in a building, responders need a map and the locations of people quickly, ideally without sending anyone into unsafe areas first.</p>
-                <p>The research question was how well a small team of robots can explore an unknown indoor space, share what they find, and detect people, and whether full SLAM beats a lighter mapless approach for this task.</p>
+                <p>The question was whether a heterogeneous team could do this autonomously: one capable robot to map an unknown space, and many small, cheap robots to search it, find people and lead them out. I set measurable targets up front: localisation error under 1 m, at least 75% detection, and 80% of robots returning home.</p>
                 </div>
             </section>
             <section class="block">
                 <h2 class="block-label">what I built</h2>
                 <div class="block-content">
                 <ul class="bullets">
-                    <li>Led a team building a <strong>dual-robot search-and-rescue system</strong> in ROS that navigates indoor environments autonomously.</li>
-                    <li><strong>SLAM mapping and localisation</strong> on each robot, with map merging into a shared view of the building.</li>
-                    <li>Evaluated <strong>SLAM against mapless navigation</strong>, improving accuracy and efficiency by 10%.</li>
-                    <li><strong>Person detection</strong> with OpenCV and Darknet (YOLO) on the robots' cameras.</li>
-                    <li>Scaled the approach to a <strong>swarm of 20 TurtleBots</strong> in an office environment, simulated in Gazebo and visualised in RViz.</li>
+                    <li><strong>Mapping stage:</strong> a Husky with lidar explores the office in Gazebo and builds an occupancy grid with SLAM, driven by <strong>move_base</strong> (10 × 10 m local and 100 × 100 m global costmaps).</li>
+                    <li><strong>Search stage:</strong> the finished map is loaded onto <strong>20 TurtleBots</strong>, which localise with <strong>AMCL</strong> and plan with <strong>A*</strong>, using lidar and RGB cameras.</li>
+                    <li><strong>Person detection</strong> with <strong>YOLOv4-tiny</strong> through the OpenCV DNN module (darknet_ros) on each TurtleBot's camera.</li>
+                    <li><strong>Guidance:</strong> when a robot finds a person it leads them to the nearest exit, then returns to its home position.</li>
+                    <li><strong>Evaluation</strong> over three runs, visualised in RViz, measuring localisation error, coverage, detection, guidance, stuck and recovery rates.</li>
                 </ul>
                 </div>
             </section>
             <section class="block">
                 <h2 class="block-label">architecture</h2>
                 <div class="block-content">
-                <figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 900 300" role="img" aria-label="Multi-robot search and rescue architecture"><defs><marker id="ah-sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="dg-edge" d="M646.0 110 V149.0 H646.0 V188" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M540 220.0 H557.0 V220.0 H574" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M716 80.0 H733.0 V80.0 H750" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M540 80.0 H557.0 V80.0 H574" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M350 220.0 H369.0 V80.0 H388" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M350 80.0 H369.0 V220.0 H388" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M350 220.0 H369.0 V220.0 H388" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M350 80.0 H369.0 V80.0 H388" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M160 150.0 H179.0 V220.0 H198" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M160 150.0 H179.0 V80.0 H198" marker-end="url(#ah-sr)"/><rect class="dg-group" x="196" y="40" width="158" height="220" rx="10"/><text class="dg-group-label" x="206" y="34">robots</text><g class="dg-node"><rect x="20" y="120" width="140" height="60" rx="8"/><text class="dg-title" x="34" y="146.0">Gazebo</text><text class="dg-sub" x="34" y="164.0">office world</text></g><g class="dg-node dg-node--cyan"><rect x="200" y="50" width="150" height="60" rx="8"/><text class="dg-title" x="214" y="76.0">Robot A</text><text class="dg-sub" x="214" y="94.0">lidar + camera</text></g><g class="dg-node dg-node--cyan"><rect x="200" y="190" width="150" height="60" rx="8"/><text class="dg-title" x="214" y="216.0">Robot B</text><text class="dg-sub" x="214" y="234.0">lidar + camera</text></g><g class="dg-node dg-node--accent"><rect x="390" y="50" width="150" height="60" rx="8"/><text class="dg-title" x="404" y="76.0">SLAM</text><text class="dg-sub" x="404" y="94.0">map + localise</text></g><g class="dg-node dg-node--accent"><rect x="576" y="50" width="140" height="60" rx="8"/><text class="dg-title" x="590" y="76.0">Map merge</text><text class="dg-sub" x="590" y="94.0">shared grid</text></g><g class="dg-node"><rect x="752" y="50" width="130" height="60" rx="8"/><text class="dg-title" x="766" y="76.0">Navigation</text><text class="dg-sub" x="766" y="94.0">path planning</text></g><g class="dg-node dg-node--accent"><rect x="390" y="190" width="150" height="60" rx="8"/><text class="dg-title" x="404" y="216.0">Person detection</text><text class="dg-sub" x="404" y="234.0">OpenCV · Darknet</text></g><g class="dg-node"><rect x="576" y="190" width="140" height="60" rx="8"/><text class="dg-title" x="590" y="216.0">Victim map</text><text class="dg-sub" x="590" y="234.0">RViz</text></g></svg></div><figcaption>Architecture: each robot maps and localises, the maps are merged, and detections are placed on the shared map.</figcaption></figure>
+                <figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 900 300" role="img" aria-label="Two-stage search and rescue architecture"><defs><marker id="ah-sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="dg-edge" d="M646.0 110 V149.0 H465.0 V188" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M716 220.0 H733.0 V220.0 H750" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M540 220.0 H557.0 V220.0 H574" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M350 220.0 H369.0 V220.0 H388" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M540 80.0 H557.0 V80.0 H574" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M350 80.0 H369.0 V80.0 H388" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M160 150.0 H179.0 V220.0 H198" marker-end="url(#ah-sr)"/><path class="dg-edge" d="M160 150.0 H179.0 V80.0 H198" marker-end="url(#ah-sr)"/><rect class="dg-group" x="196" y="170" width="158" height="110" rx="10"/><text class="dg-group-label" x="206" y="164">× 20 turtlebots</text><g class="dg-node"><rect x="20" y="120" width="140" height="60" rx="8"/><text class="dg-title" x="34" y="146.0">Gazebo</text><text class="dg-sub" x="34" y="164.0">office world</text></g><g class="dg-node dg-node--cyan"><rect x="200" y="50" width="150" height="60" rx="8"/><text class="dg-title" x="214" y="76.0">Husky</text><text class="dg-sub" x="214" y="94.0">lidar</text></g><g class="dg-node dg-node--accent"><rect x="390" y="50" width="150" height="60" rx="8"/><text class="dg-title" x="404" y="76.0">SLAM</text><text class="dg-sub" x="404" y="94.0">move_base</text></g><g class="dg-node dg-node--accent"><rect x="576" y="50" width="140" height="60" rx="8"/><text class="dg-title" x="590" y="76.0">Occupancy map</text><text class="dg-sub" x="590" y="94.0">shared</text></g><g class="dg-node dg-node--cyan"><rect x="200" y="190" width="150" height="60" rx="8"/><text class="dg-title" x="214" y="216.0">TurtleBot</text><text class="dg-sub" x="214" y="234.0">lidar + RGB</text></g><g class="dg-node dg-node--accent"><rect x="390" y="190" width="150" height="60" rx="8"/><text class="dg-title" x="404" y="216.0">AMCL + A*</text><text class="dg-sub" x="404" y="234.0">localise + plan</text></g><g class="dg-node dg-node--accent"><rect x="576" y="190" width="140" height="60" rx="8"/><text class="dg-title" x="590" y="216.0">YOLOv4-tiny</text><text class="dg-sub" x="590" y="234.0">person detection</text></g><g class="dg-node"><rect x="752" y="190" width="130" height="60" rx="8"/><text class="dg-title" x="766" y="216.0">Guide to exit</text><text class="dg-sub" x="766" y="234.0">then return home</text></g></svg></div><figcaption>Architecture: the Husky builds the map once; every TurtleBot localises in it, searches, detects people and guides them out.</figcaption></figure>
                 </div>
             </section>
             <section class="block">
                 <h2 class="block-label">results</h2>
                 <div class="block-content">
-                <div class="results"><div class="result"><strong>78%</strong><span>rescue success rate in simulation</span></div><div class="result"><strong>+10%</strong><span>accuracy and efficiency from the SLAM vs. mapless evaluation</span></div><div class="result"><strong>20</strong><span>TurtleBots in the scaled swarm simulation</span></div></div>
+                <div class="results"><div class="result"><strong>95%</strong><span>person detection rate (target 75%)</span></div><div class="result"><strong>90%</strong><span>of stuck robots recovered on their own (9 / 10)</span></div><div class="result"><strong>1.32 m</strong><span>mean Husky localisation error over three runs</span></div><div class="result"><strong>243 m²</strong><span>of office mapped in 38 minutes</span></div><div class="result"><strong>68.4%</strong><span>of found people guided to an exit</span></div><div class="result"><strong>61.5%</strong><span>of TurtleBots returned home (target 80%)</span></div></div><p>Detection beat its target comfortably and the fleet recovered well from getting stuck. Localisation (1.32 m against a 1 m target) and return-to-home (61.5% against 80%) fell short, I traced this to error accumulating in localisation, fine obstacles such as table legs, and less reliable obstacle avoidance during path planning. The next steps I identified were sensor fusion (IMU + lidar with Kalman or particle filtering) and testing on real robots. Half the TurtleBots got stuck at some point, but 9 of those 10 recovered on their own.</p>
                 </div>
             </section>
             <!--

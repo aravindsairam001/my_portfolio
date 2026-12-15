@@ -196,45 +196,21 @@
                 </article>
 
                 <article class="case reveal">
-                    <div class="case-media case-media--schematic">
-                        <svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Top-down schematic of two robots mapping an office with lidar and detecting a person"><defs><pattern id="g-sv_slam" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="300" fill="url(#g-sv_slam)"/>
-<path class="sv-free" d="M24 124 H156 V266 H24 Z M164 24 H376 V146 H164 Z M164 154 H266 V266 H164 Z"/>
-<g class="sv-wall">
-  <rect x="20" y="20" width="360" height="250"/>
-  <path d="M160 20 V88 M160 120 V270 M20 120 H58 M92 120 H160 M160 150 H218 M250 150 H380 M270 150 V270"/>
-</g>
-<g class="sv-fill">
-  <rect x="38" y="40" width="54" height="30" rx="3"/><rect x="104" y="40" width="40" height="30" rx="3"/>
-  <rect x="196" y="56" width="62" height="30" rx="3"/><rect x="300" y="190" width="54" height="44" rx="3"/>
-</g>
-<path class="sv-path" d="M60 252 C 66 226, 78 206, 95 196"/>
-<path class="sv-path" d="M352 40 C 340 64, 322 84, 302 96"/>
-<path class="sv-frontier" d="M266 156 V264"/>
-<text x="274" y="262" class="sv-label sv-label--cyan">frontier</text>
-<g class="sv-spin" style="transform-origin:95px 195px"><path class="sv-scan" d="M95 195 L160 158 A75 75 0 0 1 160 232 Z"/></g>
-<g class="sv-spin sv-spin--rev" style="transform-origin:302px 96px"><path class="sv-scan" d="M302 96 L237 59 A75 75 0 0 0 237 133 Z"/></g>
-<circle class="sv-robot" cx="95" cy="195" r="9"/><path class="sv-heading" d="M95 195 L106 189"/>
-<circle class="sv-robot" cx="302" cy="96" r="9"/><path class="sv-heading" d="M302 96 L291 102"/>
-<text x="98" y="190" class="sv-label sv-label--cyan">robot_1</text>
-<text x="276" y="124" class="sv-label sv-label--cyan">robot_2</text>
-<g class="sv-person"><circle cx="198" cy="226" r="5"/><rect x="205" y="222" width="28" height="8" rx="4"/></g>
-<rect class="sv-box" x="188" y="211" width="54" height="27"/>
-<text x="188" y="205" class="sv-label sv-label--accent">person 0.87</text>
-<text x="20" y="292" class="sv-label">2× TurtleBot · SLAM · map merge · person detection</text>
-</svg>
+                    <div class="case-media case-media--video">
+                        <video src="assets/video/slam-husky.mp4" poster="assets/img/slam-husky-poster.webp" width="1280" height="646" muted loop playsinline preload="none" data-autoplay aria-label="Simulation footage: a Husky robot mapping an office in Gazebo while the map builds up in RViz"></video>
                     </div>
                     <div class="case-body">
-                        <p class="case-meta">2023 · MSc research · University of Bristol</p>
+                        <p class="case-meta">2023 · MSc dissertation · University of Bristol &amp; UWE</p>
                         <h3><a href="work/slam-search-rescue/" data-goatcounter-click="case-slam">Multi-robot SLAM for autonomous search &amp; rescue</a></h3>
-                        <p>A dual-robot system that explores an unknown office, builds and merges maps, and finds people
-                        using Darknet-based detection. I compared SLAM against mapless navigation and scaled the
-                        approach to a 20-TurtleBot swarm in simulation.</p>
+                        <p>A Husky maps an unknown office with SLAM, then 20 TurtleBots localise in that map, search
+                        the building, detect people with YOLOv4-tiny and guide them to the nearest exit. Simulated in
+                        Gazebo with ROS Noetic.</p>
                         <dl class="facts">
-                            <div><dt>Rescue success</dt><dd>78%</dd></div>
-                            <div><dt>Accuracy / efficiency</dt><dd>+10%</dd></div>
-                            <div><dt>Swarm size</dt><dd>20 robots</dd></div>
+                            <div><dt>Detection rate</dt><dd>95%</dd></div>
+                            <div><dt>Stuck-robot recovery</dt><dd>90%</dd></div>
+                            <div><dt>Fleet</dt><dd>1 + 20 robots</dd></div>
                         </dl>
-                        <ul class="chips"><li>ROS</li><li>SLAM</li><li>Gazebo</li><li>RViz</li><li>Path planning</li><li>Darknet / YOLO</li></ul>
+                        <ul class="chips"><li>ROS</li><li>SLAM</li><li>Gazebo</li><li>RViz</li><li>AMCL · A*</li><li>YOLOv4-tiny</li></ul>
                         <div class="case-links">
                             <a class="case-link" href="work/slam-search-rescue/">Read case study →</a>
                             <a class="case-link case-link--muted" href="https://github.com/aravindsairam001/dual_robot_search_and_rescue" target="_blank" rel="noopener" data-goatcounter-click="github-slam">Code ↗</a>
@@ -343,53 +319,53 @@
                             <p>A UR5e/xArm simulation that segments a sink from RGB-D data and plans circular cleaning trajectories with MoveIt.</p>
                         </div>
                     </a>
-                    <a class="mini reveal" href="https://github.com/aravindsairam001/brake_wear_warning_iot" target="_blank" rel="noopener" data-goatcounter-click="github-brake">
-                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Schematic of a brake disc and pad with a wear sensor sending data over GSM to a cloud dashboard"><defs><pattern id="g-sv_brake" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_brake)"/>
-<circle cx="88" cy="128" r="70" class="sv-fill"/>
-<circle cx="88" cy="128" r="24" class="sv-ink"/>
-<g class="sv-ink"><circle cx="88" cy="94" r="3"/><circle cx="118" cy="128" r="3"/><circle cx="88" cy="162" r="3"/><circle cx="58" cy="128" r="3"/></g>
-<rect x="136" y="96" width="20" height="64" rx="4" class="sv-box"/>
-<text x="132" y="178" class="sv-label sv-label--accent">pad</text>
-<circle cx="146" cy="128" r="4" class="sv-cam-dot"/>
-<path class="sv-link" d="M150 128 H176 V176 H196"/>
-<rect x="196" y="158" width="72" height="38" rx="4" class="sv-fill"/>
-<text x="206" y="182" class="sv-label">Arduino</text>
-<path class="sv-link" d="M268 177 H288"/>
-<rect x="288" y="158" width="60" height="38" rx="4" class="sv-fill"/>
-<text x="302" y="182" class="sv-label">GSM</text>
-<g class="sv-waves"><path d="M310 148 A12 12 0 0 1 326 148"/><path d="M304 140 A20 20 0 0 1 332 140"/><path d="M298 132 A28 28 0 0 1 338 132"/></g>
-<rect x="250" y="22" width="130" height="80" rx="6" class="sv-fill"/>
-<text x="260" y="40" class="sv-label">ThingSpeak · wear</text>
-<path class="sv-chart" d="M262 56 L282 60 L300 66 L318 70 L336 78 L354 84 L368 92"/>
-<path class="sv-threshold" d="M262 86 H370"/>
-</svg></div>
+                    <a class="mini mini--int reveal" href="work/line-follower/" data-goatcounter-click="mini-line">
+                        <div class="mini-media mini-media--photo"><img src="assets/img/line-follower-poster.webp" alt="Pololu 3pi+ robot on a black-line course laid out on paper" width="960" height="360" loading="lazy"></div>
+                        <div class="mini-body">
+                            <p class="case-meta">2023 · Pololu 3pi+ · C++</p>
+                            <h4>Line follower &amp; grey-band speed control</h4>
+                            <p>Follows a broken line course and returns home; a follow-up experiment mapped shades of grey to motor speed.</p>
+                        </div>
+                    </a>
+                    <a class="mini mini--int reveal" href="work/brake-wear-warning/" data-goatcounter-click="mini-brake">
+                        <div class="mini-media mini-media--photo"><img src="assets/img/brake-circuit.webp" alt="Circuit diagram of an Arduino Nano with a GSM module and a brake pad wear sensor" width="824" height="876" loading="lazy"></div>
                         <div class="mini-body">
                             <p class="case-meta">2020 · Arduino · GSM · ThingSpeak</p>
                             <h4>IoT brake-pad wear warning</h4>
-                            <p>Predictive-maintenance sensing for heavy vehicles, built during my internship at Brakes India.</p>
+                            <p>Texts the driver when a caliper's pad is worn and logs wear to the cloud. Built with Brakes India.</p>
                         </div>
                     </a>
-                    <a class="mini reveal" href="https://github.com/aravindsairam001/semi_autonomous_disabled_friendly_vehicle" target="_blank" rel="noopener" data-goatcounter-click="github-evehicle">
-                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Top-down schematic of a small electric vehicle with a rear ramp and ultrasonic sensors detecting an obstacle"><defs><pattern id="g-sv_ev" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_ev)"/>
-<rect x="26" y="96" width="34" height="58" rx="3" class="sv-fill"/>
-<text x="22" y="176" class="sv-label">ramp</text>
-<rect x="60" y="66" width="176" height="118" rx="28" class="sv-ego"/>
-<rect x="188" y="80" width="22" height="90" rx="6" class="sv-glass"/>
-<rect x="76" y="86" width="64" height="78" rx="6" class="sv-bay-dark"/>
-<text x="80" y="130" class="sv-label sv-label--dark">wheelchair</text>
-<rect x="150" y="112" width="28" height="26" rx="3" class="sv-chip"/>
-<text x="164" y="129" class="sv-label sv-label--chip" text-anchor="middle">RPi</text>
-<g class="sv-waves sv-waves--h"><path d="M246 113 A14 14 0 0 1 246 137"/><path d="M256 101 A28 28 0 0 1 256 149"/><path d="M266 89 A42 42 0 0 1 266 161"/></g>
-<rect x="318" y="94" width="44" height="62" rx="4" class="sv-box sv-box--alt"/>
-<text x="306" y="176" class="sv-label sv-label--cyan">obstacle · 0.6 m</text>
-<text x="20" y="232" class="sv-label">ultrasonic avoidance · Raspberry Pi · OpenCV</text>
+                    <a class="mini mini--int reveal" href="work/accessible-e-vehicle/" data-goatcounter-click="mini-evehicle">
+                        <div class="mini-media mini-media--photo"><img src="assets/img/ev-chassis.webp" alt="Prototype plywood vehicle chassis with motors, Arduino Mega and battery" width="1098" height="956" loading="lazy"></div>
+                        <div class="mini-body">
+                            <p class="case-meta">2019 · Arduino Mega · Bluetooth</p>
+                            <h4>Wheelchair-accessible e-vehicle</h4>
+                            <p>A prototype EV you drive into in your wheelchair, phone-controlled with ultrasonic obstacle avoidance.</p>
+                        </div>
+                    </a>
+                    <div class="mini mini--static reveal">
+                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Side-view schematic of a five-joint robot arm with coordinate frames, following a path over an obstacle"><defs><pattern id="g-sv_kin" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_kin)"/>
+<g class="sv-fill"><rect x="20" y="206" width="360" height="8" rx="2"/></g>
+<rect x="226" y="160" width="54" height="46" rx="3" class="sv-box sv-box--alt"/>
+<text x="226" y="152" class="sv-label sv-label--cyan">obstacle</text>
+<path class="sv-path" d="M170 196 C 190 110, 300 100, 330 196"/>
+<circle cx="170" cy="196" r="4" class="sv-cam-dot"/><circle cx="330" cy="196" r="4" class="sv-cam-dot"/>
+<text x="166" y="226" class="sv-label">A</text><text x="326" y="226" class="sv-label">B</text>
+<rect x="52" y="192" width="44" height="14" rx="3" class="sv-fill"/>
+<g class="sv-arm"><path d="M74 192 L74 140 L120 96 L172 112 L170 184"/></g>
+<g class="sv-joint"><circle cx="74" cy="192" r="6"/><circle cx="74" cy="140" r="6"/><circle cx="120" cy="96" r="6"/><circle cx="172" cy="112" r="6"/></g>
+<circle cx="170" cy="188" r="5" class="sv-ego"/>
+<g class="sv-link"><path d="M74 140 H50 M74 140 V114"/><path d="M120 96 H96 M120 96 V70"/></g>
+<text x="30" y="136" class="sv-label">x₁</text><text x="124" y="70" class="sv-label">z₂</text>
+<text x="20" y="40" class="sv-label sv-label--accent">D-H · forward / inverse kinematics</text>
+<text x="20" y="244" class="sv-label">5-DoF arm · workspace · trajectories</text>
 </svg></div>
                         <div class="mini-body">
-                            <p class="case-meta">2019 · Raspberry Pi · OpenCV</p>
-                            <h4>Wheelchair-accessible e-vehicle</h4>
-                            <p>A four-wheeled EV prototype with ultrasonic obstacle avoidance, built for wheelchair users.</p>
+                            <p class="case-meta">2023 · MSc coursework · Kinematics</p>
+                            <h4>Serial &amp; parallel robot kinematics</h4>
+                            <p>D-H forward and inverse kinematics, workspace and obstacle-avoiding trajectories for a 5-DoF Lynxmotion arm, plus a planar parallel robot for surgery.</p>
                         </div>
-                    </a>
+                    </div>
                 </div>
             </div>
         </section>
