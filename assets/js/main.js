@@ -546,3 +546,18 @@
         obs.observe(v);
     });
 })();
+
+/* ---------- animated schematics (SMIL): pause off screen; freeze on a still frame for reduced motion ---------- */
+(function () {
+    'use strict';
+    var svgs = Array.prototype.filter.call(document.querySelectorAll('svg[data-still]'), function (s) { return typeof s.pauseAnimations === 'function'; });
+    if (!svgs.length) return;
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function still(s) { s.pauseAnimations(); s.setCurrentTime(parseFloat(s.getAttribute('data-still')) || 0); }
+    if (mq.matches || !('IntersectionObserver' in window)) { svgs.forEach(still); return; }
+    var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) en.target.unpauseAnimations(); else en.target.pauseAnimations(); });
+    });
+    svgs.forEach(function (s) { obs.observe(s); });
+    mq.addEventListener && mq.addEventListener('change', function (e) { if (e.matches) { obs.disconnect(); svgs.forEach(still); } });
+})();

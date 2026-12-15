@@ -623,3 +623,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     .mini--wide .mini-media { flex: 0 0 52%; aspect-ratio: auto; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--line); }
     .mini--wide .mini-body { justify-content: center; }
 }
+
+/* ---------- animated schematic parts ---------- */
+.sv-track { fill: none; stroke: var(--text); stroke-width: 6; opacity: .78; }
+.sv-greys rect { fill: var(--text); }
+.sv-home { fill: var(--accent); }
+.sv-bot { fill: var(--panel); stroke: var(--muted); stroke-width: 2; }
+.sv-bot-wheel { stroke: var(--muted); stroke-width: 4; stroke-linecap: round; }
+.sv-leaf circle { fill: var(--cyan-soft); stroke: var(--cyan-line); stroke-width: 1; }
+.sv-apple circle { fill: var(--accent); }
+.sv-ring { fill: none; stroke: var(--cyan); stroke-width: 2; }
+.sv-scanline { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 4; }
+.sv-alarm-dot { fill: var(--err); }
+.sv-sms { fill: var(--accent-fill); }
+.sv-arm--thin { stroke-width: 6; }
+.sv-ghost { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.sv-ghost path { stroke: var(--accent); }

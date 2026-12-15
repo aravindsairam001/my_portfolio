@@ -59,20 +59,20 @@
                 <dl class="facts"><div><dt>Role</dt><dd>Robotics Software Developer</dd></div><div><dt>Error</dt><dd>&lt; 7%</dd></div><div><dt>Latency</dt><dd>&lt; 15 s / ingredient</dd></div><div><dt>Sensors</dt><dd>RealSense + scale</dd></div></dl>
                 <ul class="chips"><li>YOLOv7</li><li>Intel RealSense</li><li>OpenCV</li><li>Python</li><li>Custom datasets</li></ul>
                 
-                <figure class="project-hero"><div class="project-hero--schematic"><svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Schematic of a depth camera above a cooking area detecting ingredients with bounding boxes">
+                <figure class="project-hero"><div class="project-hero--schematic"><svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Animated schematic: a depth camera above a cooking area detects ingredients one at a time while the scale reading updates" data-still="5">
                             <defs><pattern id="g-kitcounter" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs>
                             <rect width="400" height="300" fill="url(#g-kitcounter)"/>
                             <rect x="170" y="18" width="60" height="22" rx="4" class="sv-ego"/>
                             <text x="200" y="33" class="sv-label sv-label--dark" text-anchor="middle">D435</text>
                             <path d="M180 40 L70 230 L330 230 L220 40 Z" class="sv-fov-single"/>
                             <rect x="60" y="230" width="280" height="14" rx="3" class="sv-scale"/>
-                            <text x="200" y="262" class="sv-label" text-anchor="middle">load cell · Δ 142 g</text>
-                            <rect x="96" y="160" width="70" height="62" class="sv-box"/>
-                            <text x="98" y="154" class="sv-label sv-label--accent">onion 0.94</text>
-                            <rect x="188" y="176" width="60" height="46" class="sv-box"/>
-                            <text x="190" y="170" class="sv-label sv-label--accent">tomato 0.91</text>
-                            <rect x="262" y="140" width="52" height="82" class="sv-box sv-box--alt"/>
-                            <text x="264" y="134" class="sv-label sv-label--cyan">non-food</text>
+                            <text x="200" y="262" class="sv-label" text-anchor="middle" opacity="0">load cell · Δ 0 g<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.0;0.25"/></text><text x="200" y="262" class="sv-label" text-anchor="middle" opacity="0">load cell · Δ 142 g<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.25;0.5167"/></text><text x="200" y="262" class="sv-label" text-anchor="middle" opacity="0">load cell · Δ 96 g<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.5167"/></text>
+                            <g opacity="0"><rect x="96" y="160" width="70" height="62" class="sv-box"/>
+                            <text x="98" y="154" class="sv-label sv-label--accent">onion 0.94</text><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.2"/></g>
+                            <g opacity="0"><rect x="188" y="176" width="60" height="46" class="sv-box"/>
+                            <text x="190" y="170" class="sv-label sv-label--accent">tomato 0.91</text><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.4667"/></g>
+                            <g opacity="0"><rect x="262" y="140" width="52" height="82" class="sv-box sv-box--alt"/>
+                            <text x="264" y="134" class="sv-label sv-label--cyan">non-food</text><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.7"/></g>
                         </svg></div><figcaption>Illustration: the depth camera looks down on the cooking area while a scale under the board measures weight.</figcaption></figure>
             </div>
         </section>
