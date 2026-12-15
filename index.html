@@ -130,16 +130,19 @@
 
                 <article class="case reveal">
                     <div class="case-media case-media--schematic">
-                        <svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Schematic of a car with four surround-view camera fields of view and a parking bay">
+                        <svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Animated schematic: a car with four surround-view camera fields of view finds a parking bay and a planned path drives into it" data-still="5.2">
                             <defs><pattern id="g-h1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs>
                             <rect width="400" height="300" fill="url(#g-h1)"/>
                             <g class="sv-fov">
                                 <path d="M200 112 L120 20 L280 20 Z"/><path d="M200 188 L120 280 L280 280 Z"/>
                                 <path d="M178 150 L60 70 L60 230 Z"/><path d="M222 150 L340 70 L340 230 Z"/>
                             </g>
-                            <rect x="300" y="40" width="70" height="120" class="sv-bay"/>
+                            <rect x="300" y="40" width="70" height="120" class="sv-bay"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0.3;1;0.3;1;1" keyTimes="0;0.06;0.12;0.18;1"/></rect>
                             <text x="335" y="178" class="sv-label" text-anchor="middle">target bay</text>
-                            <path d="M222 140 C 270 140, 300 120, 335 95" class="sv-path"/>
+                            <path d="M222 150 C 290 150, 335 190, 335 100" class="sv-path sv-dash"/>
+                            <g class="sv-ghost"><rect x="-26" y="-14" width="52" height="28" rx="6"/><path d="M10 -10 V10"/>
+                                <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" path="M222 150 C 290 150, 335 190, 335 100" keyPoints="0;0;1;1" keyTimes="0;0.15;0.8;1"/>
+                                <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.9;1"/></g>
                             <rect x="178" y="112" width="44" height="76" rx="8" class="sv-ego"/>
                             <g class="sv-cam"><circle cx="200" cy="112" r="4"/><circle cx="200" cy="188" r="4"/><circle cx="178" cy="150" r="4"/><circle cx="222" cy="150" r="4"/></g>
                             <text x="16" y="290" class="sv-label">4× fisheye · bird's-eye stitch · bay detection → path</text>
@@ -163,20 +166,20 @@
 
                 <article class="case case--flip reveal">
                     <div class="case-media case-media--schematic">
-                        <svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Schematic of a depth camera above a cooking area detecting ingredients with bounding boxes">
+                        <svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Animated schematic: a depth camera above a cooking area detects ingredients one at a time while the scale reading updates" data-still="5">
                             <defs><pattern id="g-h2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs>
                             <rect width="400" height="300" fill="url(#g-h2)"/>
                             <rect x="170" y="18" width="60" height="22" rx="4" class="sv-ego"/>
                             <text x="200" y="33" class="sv-label sv-label--dark" text-anchor="middle">D435</text>
                             <path d="M180 40 L70 230 L330 230 L220 40 Z" class="sv-fov-single"/>
                             <rect x="60" y="230" width="280" height="14" rx="3" class="sv-scale"/>
-                            <text x="200" y="262" class="sv-label" text-anchor="middle">load cell · Δ 142 g</text>
-                            <rect x="96" y="160" width="70" height="62" class="sv-box"/>
-                            <text x="98" y="154" class="sv-label sv-label--accent">onion 0.94</text>
-                            <rect x="188" y="176" width="60" height="46" class="sv-box"/>
-                            <text x="190" y="170" class="sv-label sv-label--accent">tomato 0.91</text>
-                            <rect x="262" y="140" width="52" height="82" class="sv-box sv-box--alt"/>
-                            <text x="264" y="134" class="sv-label sv-label--cyan">non-food</text>
+                            <text x="200" y="262" class="sv-label" text-anchor="middle" opacity="0">load cell · Δ 0 g<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.0;0.25"/></text><text x="200" y="262" class="sv-label" text-anchor="middle" opacity="0">load cell · Δ 142 g<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.25;0.5167"/></text><text x="200" y="262" class="sv-label" text-anchor="middle" opacity="0">load cell · Δ 96 g<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.5167"/></text>
+                            <g opacity="0"><rect x="96" y="160" width="70" height="62" class="sv-box"/>
+                            <text x="98" y="154" class="sv-label sv-label--accent">onion 0.94</text><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.2"/></g>
+                            <g opacity="0"><rect x="188" y="176" width="60" height="46" class="sv-box"/>
+                            <text x="190" y="170" class="sv-label sv-label--accent">tomato 0.91</text><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.4667"/></g>
+                            <g opacity="0"><rect x="262" y="140" width="52" height="82" class="sv-box sv-box--alt"/>
+                            <text x="264" y="134" class="sv-label sv-label--cyan">non-food</text><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.7"/></g>
                         </svg>
                     </div>
                     <div class="case-body">
@@ -269,7 +272,19 @@
                 <h3 class="subhead">More projects</h3>
                 <div class="mini-grid">
                     <a class="mini mini--int mini--wide reveal" href="work/apple-counting/" data-goatcounter-click="mini-apple">
-                        <div class="mini-media mini-media--photo"><img src="assets/img/apple-pipeline.webp" alt="Orchard photo, HSV conversion, red mask and counted apples" width="871" height="570" loading="lazy"></div>
+                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Animated schematic: a scan line sweeps across an apple tree, circling and counting each apple" data-still="6"><defs><pattern id="g-sv_apple" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_apple)"/>
+<rect x="190" y="150" width="20" height="60" class="sv-fill"/>
+<path class="sv-water" d="M0 210 H400"/>
+<g class="sv-leaf"><circle cx="90" cy="104" r="46"/><circle cx="150" cy="86" r="52"/><circle cx="214" cy="96" r="56"/><circle cx="278" cy="104" r="50"/><circle cx="320" cy="98" r="40"/><circle cx="170" cy="134" r="38"/><circle cx="250" cy="138" r="36"/></g>
+<g class="sv-apple"><circle cx="70" cy="92" r="9"/><circle cx="104" cy="132" r="9"/><circle cx="132" cy="78" r="9"/><circle cx="168" cy="112" r="9"/><circle cx="206" cy="70" r="9"/><circle cx="232" cy="138" r="9"/><circle cx="268" cy="96" r="9"/><circle cx="304" cy="124" r="9"/><circle cx="330" cy="80" r="9"/></g>
+<g opacity="0"><circle cx="70" cy="92" r="14" class="sv-ring"/><text x="82" y="80" class="sv-label sv-label--cyan">1</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1134;0.9429"/></g><g opacity="0"><circle cx="104" cy="132" r="14" class="sv-ring"/><text x="116" y="120" class="sv-label sv-label--cyan">2</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1771;0.9429"/></g><g opacity="0"><circle cx="132" cy="78" r="14" class="sv-ring"/><text x="144" y="66" class="sv-label sv-label--cyan">3</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.2296;0.9429"/></g><g opacity="0"><circle cx="168" cy="112" r="14" class="sv-ring"/><text x="180" y="100" class="sv-label sv-label--cyan">4</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.2971;0.9429"/></g><g opacity="0"><circle cx="206" cy="70" r="14" class="sv-ring"/><text x="218" y="58" class="sv-label sv-label--cyan">5</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.3684;0.9429"/></g><g opacity="0"><circle cx="232" cy="138" r="14" class="sv-ring"/><text x="244" y="126" class="sv-label sv-label--cyan">6</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.4171;0.9429"/></g><g opacity="0"><circle cx="268" cy="96" r="14" class="sv-ring"/><text x="280" y="84" class="sv-label sv-label--cyan">7</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.4846;0.9429"/></g><g opacity="0"><circle cx="304" cy="124" r="14" class="sv-ring"/><text x="316" y="112" class="sv-label sv-label--cyan">8</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.5521;0.9429"/></g><g opacity="0"><circle cx="330" cy="80" r="14" class="sv-ring"/><text x="342" y="68" class="sv-label sv-label--cyan">9</text><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.6009;0.9429"/></g>
+<g><path d="M0 34 V200" class="sv-scanline"/>
+  <animateTransform attributeName="transform" type="translate" dur="7.0s" repeatCount="indefinite"
+    values="40 0;40 0;360 0;360 0" keyTimes="0;0.0571;0.6571;1"/>
+  <animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.6714"/></g>
+<text x="20" y="236" class="sv-label">HSV mask → contours · YOLOv5</text>
+<text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 0<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.0;0.1134"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 1<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1134;0.1771"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 2<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1771;0.2296"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 3<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.2296;0.2971"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 4<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.2971;0.3684"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 5<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.3684;0.4171"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 6<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.4171;0.4846"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 7<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.4846;0.5521"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 8<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.5521;0.6009"/></text><text x="380" y="236" text-anchor="end" class="sv-label sv-label--accent" opacity="0">count 9<animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.6009;0.9429"/></text>
+</svg></div>
                         <div class="mini-body">
                             <p class="case-meta">2023 · OpenCV · YOLOv5</p>
                             <h4>Counting apples in orchards</h4>
@@ -307,7 +322,7 @@
                         </div>
                     </a>
                     <a class="mini reveal" href="https://github.com/aravindsairam001/kitchen_ws" target="_blank" rel="noopener" data-goatcounter-click="github-kitchen">
-                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Schematic of a robot arm cleaning a sink in circles, guided by an RGB-D camera"><defs><pattern id="g-sv_arm" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_arm)"/>
+                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" data-still="0.6" aria-label="Schematic of a robot arm cleaning a sink in circles, guided by an RGB-D camera"><defs><pattern id="g-sv_arm" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_arm)"/>
 <path class="sv-fov-single" d="M300 38 L226 170 L370 170 Z"/>
 <rect x="282" y="20" width="36" height="18" rx="3" class="sv-ego"/>
 <text x="326" y="33" class="sv-label">RGB-D</text>
@@ -318,7 +333,7 @@
 <rect x="44" y="200" width="52" height="16" rx="3" class="sv-fill"/>
 <g class="sv-arm"><path d="M70 200 L104 110 L222 92 L270 160"/></g>
 <g class="sv-joint"><circle cx="70" cy="200" r="7"/><circle cx="104" cy="110" r="7"/><circle cx="222" cy="92" r="7"/></g>
-<circle cx="270" cy="164" r="6" class="sv-ego"/>
+<circle cx="270" cy="164" r="6" class="sv-ego"/><circle r="5" class="sv-cam-dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M327 190 A52 8 0 1 1 223 190 A52 8 0 1 1 327 190"/></circle>
 <text x="20" y="236" class="sv-label">UR5e · MoveIt</text>
 </svg></div>
                         <div class="mini-body">
@@ -328,7 +343,22 @@
                         </div>
                     </a>
                     <a class="mini mini--int reveal" href="work/line-follower/" data-goatcounter-click="mini-line">
-                        <div class="mini-media mini-media--photo"><img src="assets/img/line-follower-poster.webp" alt="Pololu 3pi+ robot on a black-line course laid out on paper" width="960" height="360" loading="lazy"></div>
+                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Animated schematic: a small round robot follows a black line with a gap, then drives straight back to its start" data-still="3.2"><defs><pattern id="g-sv_line" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_line)"/>
+<g class="sv-fill"><rect x="24" y="168" width="150" height="56" rx="2"/><rect x="170" y="120" width="104" height="52" rx="2"/><rect x="262" y="44" width="126" height="56" rx="2"/></g>
+<g class="sv-greys"><rect x="48" y="206" width="22" height="10" style="opacity:.25"/><rect x="72" y="206" width="22" height="10" style="opacity:.5"/><rect x="96" y="206" width="22" height="10" style="opacity:.8"/></g>
+<text x="122" y="215" class="sv-label">grey → speed</text>
+<path class="sv-track" d="M40 196 H126 C156 196 156 146 186 146 H214 M232 146 H262 C300 146 300 70 338 70 H372"/>
+<text x="212" y="166" class="sv-label sv-label--cyan">gap</text>
+<path class="sv-link" d="M372 70 L40 196"/>
+<text x="104" y="160" class="sv-label sv-label--cyan" transform="rotate(-21 104 160)">return home</text>
+<circle cx="40" cy="196" r="5" class="sv-home"/><text x="30" y="160" class="sv-label sv-label--accent">home</text>
+<g>
+  <circle r="13" class="sv-bot"/><path d="M-6 -9 H6 M-6 9 H6" class="sv-bot-wheel"/>
+  <g class="sv-cam-dot"><circle cx="9" cy="-6" r="1.8"/><circle cx="10.5" cy="-3" r="1.8"/><circle cx="11" cy="0" r="1.8"/><circle cx="10.5" cy="3" r="1.8"/><circle cx="9" cy="6" r="1.8"/></g>
+  <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" path="M40 196 H126 C156 196 156 146 186 146 H214 L232 146 H262 C300 146 300 70 338 70 H372 L40 196" keyPoints="0;0.66;1" keyTimes="0;0.72;1" calcMode="linear"/>
+</g>
+<text x="20" y="30" class="sv-label">Pololu 3pi+ · IR line sensors · odometry</text>
+</svg></div>
                         <div class="mini-body">
                             <p class="case-meta">2023 · Pololu 3pi+ · C++</p>
                             <h4>Line follower &amp; grey-band speed control</h4>
@@ -336,7 +366,34 @@
                         </div>
                     </a>
                     <a class="mini mini--int reveal" href="work/brake-wear-warning/" data-goatcounter-click="mini-brake">
-                        <div class="mini-media mini-media--photo"><img src="assets/img/brake-circuit.webp" alt="Circuit diagram of an Arduino Nano with a GSM module and a brake pad wear sensor" width="824" height="876" loading="lazy"></div>
+                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Animated schematic: a brake disc spins while the pad wears down; at the wear limit the GSM module sends an SMS and the cloud chart crosses its threshold" data-still="4.9"><defs><pattern id="g-sv_brake" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_brake)"/>
+<circle cx="88" cy="128" r="70" class="sv-fill"/>
+<g class="sv-spin" style="transform-origin:88px 128px">
+  <circle cx="88" cy="128" r="24" class="sv-ink"/>
+  <g class="sv-ink"><circle cx="88" cy="94" r="3"/><circle cx="118" cy="128" r="3"/><circle cx="88" cy="162" r="3"/><circle cx="58" cy="128" r="3"/><path d="M88 74 V82 M142 128 H134 M88 182 V174 M34 128 H42"/></g>
+</g>
+<rect x="136" y="96" width="20" height="64" rx="4" class="sv-box">
+  <animate attributeName="width" dur="6.0s" repeatCount="indefinite" values="20;9;9;20" keyTimes="0;0.7;0.97;1"/>
+</rect>
+<text x="132" y="178" class="sv-label sv-label--accent">pad</text>
+<circle cx="146" cy="128" r="4" class="sv-cam-dot">
+  <animate attributeName="class" dur="6.0s" repeatCount="indefinite" calcMode="discrete" values="sv-cam-dot;sv-alarm-dot;sv-cam-dot" keyTimes="0;0.7;0.97"/>
+</circle>
+<path class="sv-link" d="M150 128 H176 V176 H196"/>
+<rect x="196" y="158" width="72" height="38" rx="4" class="sv-fill"/>
+<text x="206" y="182" class="sv-label">Arduino</text>
+<path class="sv-link" d="M268 177 H288"/>
+<rect x="288" y="158" width="60" height="38" rx="4" class="sv-fill"/>
+<text x="302" y="182" class="sv-label">GSM</text>
+<g class="sv-waves" opacity="0"><path d="M310 148 A12 12 0 0 1 326 148"/><path d="M304 140 A20 20 0 0 1 332 140"/><path d="M298 132 A28 28 0 0 1 338 132"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.72;0.97"/></g>
+<rect x="250" y="22" width="130" height="80" rx="6" class="sv-fill"/>
+<text x="260" y="40" class="sv-label">ThingSpeak · km left</text>
+<path class="sv-chart" pathLength="100" stroke-dasharray="100" d="M262 56 L282 60 L300 66 L318 70 L336 78 L354 88 L368 94">
+  <animate attributeName="stroke-dashoffset" dur="6.0s" repeatCount="indefinite" values="100;0;0;100" keyTimes="0;0.7;0.97;1"/>
+</path>
+<path class="sv-threshold" d="M262 86 H370"/>
+<g opacity="0"><rect x="246" y="206" width="134" height="26" rx="8" class="sv-sms"/><text x="258" y="223" class="sv-label sv-label--dark">SMS · WORN BRAKE PAD</text><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.76;0.97"/></g>
+</svg></div>
                         <div class="mini-body">
                             <p class="case-meta">2020 · Arduino · GSM · ThingSpeak</p>
                             <h4>IoT brake-pad wear warning</h4>
@@ -344,7 +401,24 @@
                         </div>
                     </a>
                     <a class="mini mini--int reveal" href="work/accessible-e-vehicle/" data-goatcounter-click="mini-evehicle">
-                        <div class="mini-media mini-media--photo"><img src="assets/img/ev-chassis.webp" alt="Prototype plywood vehicle chassis with motors, Arduino Mega and battery" width="1098" height="956" loading="lazy"></div>
+                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Animated schematic: a small electric vehicle carrying a wheelchair drives along a road, senses an obstacle with ultrasonic sensors, steers around it and rejoins its path" data-still="3.6"><defs><pattern id="g-sv_ev" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_ev)"/>
+<path class="sv-water" d="M0 206 H400"/>
+<path class="sv-link" d="M-80 156 H112 C168 156 176 76 236 76 C296 76 304 156 360 156 H480" style="opacity:.5"/>
+<rect x="220" y="140" width="32" height="34" rx="4" class="sv-box sv-box--alt"/>
+<text x="212" y="192" class="sv-label sv-label--cyan">obstacle</text>
+<rect x="20" y="16" width="34" height="52" rx="6" class="sv-fill"/><circle cx="37" cy="46" r="9" class="sv-ink"/><circle cx="40" cy="43" r="3.5" class="sv-cam-dot"/>
+<text x="62" y="34" class="sv-label sv-label--cyan">Bluetooth</text><text x="62" y="50" class="sv-label">joystick app</text>
+<g>
+  <rect x="-62" y="-14" width="14" height="28" rx="2" class="sv-fill"/>
+  <rect x="-48" y="-30" width="96" height="60" rx="16" class="sv-ego"/>
+  <rect x="30" y="-22" width="12" height="44" rx="4" class="sv-glass"/>
+  <rect x="-38" y="-20" width="42" height="40" rx="5" class="sv-bay-dark"/>
+  <rect x="8" y="-9" width="18" height="18" rx="2" class="sv-chip"/>
+  <g class="sv-waves"><path d="M54 -9 A11 11 0 0 1 54 9"/><path d="M62 -17 A22 22 0 0 1 62 17"/><path d="M70 -25 A33 33 0 0 1 70 25"/></g>
+  <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" path="M-80 156 H112 C168 156 176 76 236 76 C296 76 304 156 360 156 H480"/>
+</g>
+<text x="20" y="232" class="sv-label">ultrasonic avoidance · Arduino Mega · servo steering</text>
+</svg></div>
                         <div class="mini-body">
                             <p class="case-meta">2019 · Arduino Mega · Bluetooth</p>
                             <h4>Wheelchair-accessible e-vehicle</h4>
@@ -352,21 +426,27 @@
                         </div>
                     </a>
                     <div class="mini mini--static mini--wide reveal">
-                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Side-view schematic of a five-joint robot arm with coordinate frames, following a path over an obstacle"><defs><pattern id="g-sv_kin" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_kin)"/>
+                        <div class="mini-media"><svg viewBox="0 0 400 250" class="schematic schematic--mini" role="img" aria-label="Animated schematic: a five-joint robot arm moves its tool along a planned path from A to B, over an obstacle, and back" data-still="2.2"><defs><pattern id="g-sv_kin" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs><rect width="400" height="250" fill="url(#g-sv_kin)"/>
 <g class="sv-fill"><rect x="20" y="206" width="360" height="8" rx="2"/></g>
 <rect x="226" y="160" width="54" height="46" rx="3" class="sv-box sv-box--alt"/>
 <text x="226" y="152" class="sv-label sv-label--cyan">obstacle</text>
-<path class="sv-path" d="M170 196 C 190 110, 300 100, 330 196"/>
-<circle cx="170" cy="196" r="4" class="sv-cam-dot"/><circle cx="330" cy="196" r="4" class="sv-cam-dot"/>
-<text x="166" y="226" class="sv-label">A</text><text x="326" y="226" class="sv-label">B</text>
+<path class="sv-path" d="M180 196 C 196 104, 306 96, 330 196"/>
+<circle cx="180" cy="196" r="4" class="sv-cam-dot"/><circle cx="330" cy="196" r="4" class="sv-cam-dot"/>
+<text x="176" y="226" class="sv-label">A</text><text x="326" y="226" class="sv-label">B</text>
 <rect x="52" y="192" width="44" height="14" rx="3" class="sv-fill"/>
-<g class="sv-arm"><path d="M74 192 L74 140 L120 96 L172 112 L170 184"/></g>
-<g class="sv-joint"><circle cx="74" cy="192" r="6"/><circle cx="74" cy="140" r="6"/><circle cx="120" cy="96" r="6"/><circle cx="172" cy="112" r="6"/></g>
-<circle cx="170" cy="188" r="5" class="sv-ego"/>
-<g class="sv-link"><path d="M74 140 H50 M74 140 V114"/><path d="M120 96 H96 M120 96 V70"/></g>
-<text x="30" y="136" class="sv-label">x₁</text><text x="124" y="70" class="sv-label">z₂</text>
-<text x="20" y="40" class="sv-label sv-label--accent">D-H · forward / inverse kinematics</text>
-<text x="20" y="244" class="sv-label">5-DoF arm · workspace · trajectories</text>
+<g class="sv-arm"><path d="M74 192 V96.0"/></g>
+<g transform="rotate(-26.86 74.0 96.0)"><animateTransform attributeName="transform" type="rotate" dur="7s" repeatCount="indefinite" values="-26.86 74.0 96.0;-26.86 74.0 96.0;-32.44 74.0 96.0;-37.65 74.0 96.0;-42.32 74.0 96.0;-46.27 74.0 96.0;-49.42 74.0 96.0;-51.71 74.0 96.0;-53.18 74.0 96.0;-53.88 74.0 96.0;-53.88 74.0 96.0;-53.27 74.0 96.0;-52.11 74.0 96.0;-50.48 74.0 96.0;-48.45 74.0 96.0;-46.05 74.0 96.0;-43.33 74.0 96.0;-40.33 74.0 96.0;-37.05 74.0 96.0;-33.52 74.0 96.0;-29.75 74.0 96.0;-25.72 74.0 96.0;-21.44 74.0 96.0;-16.86 74.0 96.0;-11.96 74.0 96.0;-6.63 74.0 96.0;-6.63 74.0 96.0;-6.63 74.0 96.0;-11.96 74.0 96.0;-16.86 74.0 96.0;-21.44 74.0 96.0;-25.72 74.0 96.0;-29.75 74.0 96.0;-33.52 74.0 96.0;-37.05 74.0 96.0;-40.33 74.0 96.0;-43.33 74.0 96.0;-46.05 74.0 96.0;-48.45 74.0 96.0;-50.48 74.0 96.0;-52.11 74.0 96.0;-53.27 74.0 96.0;-53.88 74.0 96.0;-53.88 74.0 96.0;-53.18 74.0 96.0;-51.71 74.0 96.0;-49.42 74.0 96.0;-46.27 74.0 96.0;-42.32 74.0 96.0;-37.65 74.0 96.0;-32.44 74.0 96.0;-26.86 74.0 96.0" keyTimes="0.0;0.06;0.0767;0.0933;0.11;0.1267;0.1433;0.16;0.1767;0.1933;0.21;0.2267;0.2433;0.26;0.2767;0.2933;0.31;0.3267;0.3433;0.36;0.3767;0.3933;0.41;0.4267;0.4433;0.46;0.56;0.56;0.5783;0.5967;0.615;0.6333;0.6517;0.67;0.6883;0.7067;0.725;0.7433;0.7617;0.78;0.7983;0.8167;0.835;0.8533;0.8717;0.89;0.9083;0.9267;0.945;0.9633;0.9817;1.0"/>
+  <g class="sv-arm"><path d="M74.0 96.0 h146.0"/></g>
+  <g transform="translate(220.0 96.0)"><g transform="rotate(126.42)"><animateTransform attributeName="transform" type="rotate" dur="7s" repeatCount="indefinite" values="126.42 0 0;126.42 0 0;128.23 0 0;129.12 0 0;129.14 0 0;128.37 0 0;126.9 0 0;124.85 0 0;122.31 0 0;119.36 0 0;116.08 0 0;112.53 0 0;108.77 0 0;104.83 0 0;100.74 0 0;96.53 0 0;92.21 0 0;87.8 0 0;83.28 0 0;78.67 0 0;73.95 0 0;69.09 0 0;64.07 0 0;58.81 0 0;53.23 0 0;47.16 0 0;47.16 0 0;47.16 0 0;53.23 0 0;58.81 0 0;64.07 0 0;69.09 0 0;73.95 0 0;78.67 0 0;83.28 0 0;87.8 0 0;92.21 0 0;96.53 0 0;100.74 0 0;104.83 0 0;108.77 0 0;112.53 0 0;116.08 0 0;119.36 0 0;122.31 0 0;124.85 0 0;126.9 0 0;128.37 0 0;129.14 0 0;129.12 0 0;128.23 0 0;126.42 0 0" keyTimes="0.0;0.06;0.0767;0.0933;0.11;0.1267;0.1433;0.16;0.1767;0.1933;0.21;0.2267;0.2433;0.26;0.2767;0.2933;0.31;0.3267;0.3433;0.36;0.3767;0.3933;0.41;0.4267;0.4433;0.46;0.56;0.56;0.5783;0.5967;0.615;0.6333;0.6517;0.67;0.6883;0.7067;0.725;0.7433;0.7617;0.78;0.7983;0.8167;0.835;0.8533;0.8717;0.89;0.9083;0.9267;0.945;0.9633;0.9817;1.0"/>
+    <g class="sv-arm"><path d="M0 0 h146.0"/></g>
+    <g transform="translate(146.0 0)"><g transform="rotate(-9.56)"><animateTransform attributeName="transform" type="rotate" dur="7s" repeatCount="indefinite" values="-9.56 0 0;-9.56 0 0;-5.8 0 0;-1.47 0 0;3.18 0 0;7.9 0 0;12.51 0 0;16.86 0 0;20.88 0 0;24.53 0 0;27.81 0 0;30.73 0 0;33.34 0 0;35.65 0 0;37.7 0 0;39.52 0 0;41.12 0 0;42.53 0 0;43.77 0 0;44.85 0 0;45.8 0 0;46.63 0 0;47.37 0 0;48.05 0 0;48.73 0 0;49.47 0 0;49.47 0 0;49.47 0 0;48.73 0 0;48.05 0 0;47.37 0 0;46.63 0 0;45.8 0 0;44.85 0 0;43.77 0 0;42.53 0 0;41.12 0 0;39.52 0 0;37.7 0 0;35.65 0 0;33.34 0 0;30.73 0 0;27.81 0 0;24.53 0 0;20.88 0 0;16.86 0 0;12.51 0 0;7.9 0 0;3.18 0 0;-1.47 0 0;-5.8 0 0;-9.56 0 0" keyTimes="0.0;0.06;0.0767;0.0933;0.11;0.1267;0.1433;0.16;0.1767;0.1933;0.21;0.2267;0.2433;0.26;0.2767;0.2933;0.31;0.3267;0.3433;0.36;0.3767;0.3933;0.41;0.4267;0.4433;0.46;0.56;0.56;0.5783;0.5967;0.615;0.6333;0.6517;0.67;0.6883;0.7067;0.725;0.7433;0.7617;0.78;0.7983;0.8167;0.835;0.8533;0.8717;0.89;0.9083;0.9267;0.945;0.9633;0.9817;1.0"/>
+      <g class="sv-arm sv-arm--thin"><path d="M0 0 h18.0"/></g>
+      <circle cx="22.0" cy="0" r="5" class="sv-ego"/>
+    </g><g class="sv-joint"><circle r="6"/></g></g>
+  </g><g class="sv-joint"><circle r="6"/></g></g>
+</g>
+<g class="sv-joint"><circle cx="74" cy="192" r="6"/><circle cx="74.0" cy="96.0" r="6"/></g>
+<text x="20" y="244" class="sv-label">5-DoF arm · D-H · inverse kinematics · path over obstacle</text>
 </svg></div>
                         <div class="mini-body">
                             <p class="case-meta">2023 · MSc coursework · Kinematics</p>

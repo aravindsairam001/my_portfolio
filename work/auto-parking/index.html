@@ -59,16 +59,19 @@
                 <dl class="facts"><div><dt>Domain</dt><dd>ADAS · auto-parking</dd></div><div><dt>Client</dt><dd>Mahindra &amp; Mahindra</dd></div><div><dt>Role</dt><dd>R&amp;D Engineer</dd></div><div><dt>Status</dt><dd>In production programme</dd></div></dl>
                 <ul class="chips"><li>Surround view</li><li>Parking assist</li><li>Path planning</li><li>CAN</li><li>Integration</li></ul>
                 
-                <figure class="project-hero"><div class="project-hero--schematic"><svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Schematic of a car with four surround-view camera fields of view and a parking bay">
+                <figure class="project-hero"><div class="project-hero--schematic"><svg viewBox="0 0 400 300" class="schematic" role="img" aria-label="Animated schematic: a car with four surround-view camera fields of view finds a parking bay and a planned path drives into it" data-still="5.2">
                             <defs><pattern id="g-auto-parking" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="sv-grid"/></pattern></defs>
                             <rect width="400" height="300" fill="url(#g-auto-parking)"/>
                             <g class="sv-fov">
                                 <path d="M200 112 L120 20 L280 20 Z"/><path d="M200 188 L120 280 L280 280 Z"/>
                                 <path d="M178 150 L60 70 L60 230 Z"/><path d="M222 150 L340 70 L340 230 Z"/>
                             </g>
-                            <rect x="300" y="40" width="70" height="120" class="sv-bay"/>
+                            <rect x="300" y="40" width="70" height="120" class="sv-bay"><animate attributeName="stroke-opacity" dur="6s" repeatCount="indefinite" values="0.3;1;0.3;1;1" keyTimes="0;0.06;0.12;0.18;1"/></rect>
                             <text x="335" y="178" class="sv-label" text-anchor="middle">target bay</text>
-                            <path d="M222 140 C 270 140, 300 120, 335 95" class="sv-path"/>
+                            <path d="M222 150 C 290 150, 335 190, 335 100" class="sv-path sv-dash"/>
+                            <g class="sv-ghost"><rect x="-26" y="-14" width="52" height="28" rx="6"/><path d="M10 -10 V10"/>
+                                <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" path="M222 150 C 290 150, 335 190, 335 100" keyPoints="0;0;1;1" keyTimes="0;0.15;0.8;1"/>
+                                <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.15;0.9;1"/></g>
                             <rect x="178" y="112" width="44" height="76" rx="8" class="sv-ego"/>
                             <g class="sv-cam"><circle cx="200" cy="112" r="4"/><circle cx="200" cy="188" r="4"/><circle cx="178" cy="150" r="4"/><circle cx="222" cy="150" r="4"/></g>
                             <text x="16" y="290" class="sv-label">4× fisheye · bird's-eye stitch · bay detection → path</text>
