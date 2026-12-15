@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple counting in orchards: Aravind Sairam</title>
+    <meta name="description" content="A comparison of classical OpenCV methods (edge maps, HSV colour masks) and a custom-trained YOLOv5 model for detecting and counting apples in orchard images.">
+    <meta name="author" content="Aravind Sairam">
+    <link rel="canonical" href="https://aravindsairam.netlify.app/work/apple-counting/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Aravind Sairam">
+    <meta property="og:title" content="Apple counting in orchards: Aravind Sairam">
+    <meta property="og:description" content="A comparison of classical OpenCV methods (edge maps, HSV colour masks) and a custom-trained YOLOv5 model for detecting and counting apples in orchard images.">
+    <meta property="og:url" content="https://aravindsairam.netlify.app/work/apple-counting/">
+    <meta property="og:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Apple counting in orchards: Aravind Sairam">
+    <meta name="twitter:description" content="A comparison of classical OpenCV methods (edge maps, HSV colour masks) and a custom-trained YOLOv5 model for detecting and counting apples in orchard images.">
+    <meta name="twitter:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+    <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <link rel="preload" href="../../assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../../" class="brand" aria-label="Aravind Sairam, home">
+                <span class="brand-mark" aria-hidden="true">AS</span>
+                <span class="brand-name">Aravind Sairam</span>
+            </a>
+            <div class="header-tools">
+                <nav id="site-nav" class="site-nav" aria-label="Primary">
+                    <a href="../../#work">Work</a>
+                    <a href="../../#experience">Experience</a>
+                    <a href="../../#skills">Skills</a>
+                    <a href="../../#about">About</a>
+                    <a href="../../#contact">Contact</a>
+                    <a href="../../resume/Aravind_Sairam_Resume.pdf" class="btn btn-small" target="_blank" rel="noopener" data-goatcounter-click="cv-download-nav">CV&nbsp;↗</a>
+                </nav>
+                <button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="project-top">
+            <div class="container">
+                <a class="crumb" href="../../#work">← All work</a>
+                <p class="case-meta">2023 · MSc group project · Machine Vision, UWE Bristol · team of 6</p>
+                <h1>Counting apples in orchards: classical vision vs. YOLOv5</h1>
+                <p class="lead">Yield estimation starts with counting fruit, and orchards make that hard: changing light, shade, and apples hidden behind leaves and each other. Our team built and compared <strong>classical OpenCV pipelines</strong> against a <strong>YOLOv5 model trained on our own dataset</strong>, on the same test images.</p>
+                <dl class="facts"><div><dt>Context</dt><dd>MSc Machine Vision</dd></div><div><dt>Approaches</dt><dd>Edges · colour · YOLOv5</dd></div><div><dt>Dataset</dt><dd>~200 own images</dd></div><div><dt>Team</dt><dd>6 students</dd></div></dl>
+                <ul class="chips"><li>OpenCV</li><li>HSV segmentation</li><li>Canny edges</li><li>YOLOv5</li><li>Transfer learning</li><li>LabelImg</li><li>Python</li></ul>
+                
+                <figure class="project-hero"><img src="../../assets/img/apple-pipeline.webp" alt="Four panels: an orchard photo, the same image in HSV false colour, a black-and-white mask of red regions, and the photo with numbered circles around detected apples" width="871" height="570"><figcaption>Colour approach: the orchard image, its HSV conversion, the red mask, and the counted apples circled.</figcaption></figure>
+            </div>
+        </section>
+
+        <div class="container project-body">
+            <section class="block">
+                <h2 class="block-label">problem</h2>
+                <div class="block-content">
+                <p>Knowing how many apples are on the trees lets growers plan harvest labour, storage and packaging, and it's a precondition for robotic picking. Counting by hand is slow, and vision in an orchard has to cope with weather, shadows, different fruit shapes and colours, and leaves, twigs and other fruit in the way.</p>
+                <p>The question was which approach copes best: hand-built image processing based on what an apple looks like, or a model that learns it from examples.</p>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">what I built</h2>
+                <div class="block-content">
+                <ul class="bullets">
+                    <li><strong>Shape approach:</strong> Gaussian blur, mean-shift filtering and auto-Canny edges (sigma 0.33, tuned by trial), then contours with enclosing circles.</li>
+                    <li><strong>Colour approach:</strong> sampled the colours of 16 apple varieties to build red and yellow HSV ranges, masked them with <code>inRange</code>, then found and numbered contours.</li>
+                    <li><strong>Roboflow</strong> trial for hosted training, dropped because it didn't expose a model we could attach our counting code to.</li>
+                    <li><strong>YOLOv5:</strong> photographed about 200 images of five apples under different lighting and on different surfaces, labelled them with LabelImg into red-apple and green-apple classes, and fine-tuned a COCO-pretrained model with transfer learning.</li>
+                    <li>Ran the trained model on still images and on a <strong>live webcam feed</strong>.</li>
+                </ul>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">architecture</h2>
+                <div class="block-content">
+                <figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 900 270" role="img" aria-label="Apple counting: conventional and learned approaches"><defs><marker id="ah-ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="dg-edge" d="M176 135.0 H273.0 V210.0 H370" marker-end="url(#ah-ap)"/><path class="dg-edge" d="M704 210.0 H713.0 V135.0 H722" marker-end="url(#ah-ap)"/><path class="dg-edge" d="M528 210.0 H537.0 V210.0 H546" marker-end="url(#ah-ap)"/><path class="dg-edge" d="M352 210.0 H361.0 V210.0 H370" marker-end="url(#ah-ap)"/><path class="dg-edge" d="M704 70.0 H713.0 V135.0 H722" marker-end="url(#ah-ap)"/><path class="dg-edge" d="M528 70.0 H537.0 V70.0 H546" marker-end="url(#ah-ap)"/><path class="dg-edge" d="M352 70.0 H361.0 V70.0 H370" marker-end="url(#ah-ap)"/><path class="dg-edge" d="M176 135.0 H185.0 V70.0 H194" marker-end="url(#ah-ap)"/><rect class="dg-group" x="192" y="162" width="516" height="96" rx="10"/><text class="dg-group-label" x="202" y="156"></text><rect class="dg-group" x="192" y="22" width="516" height="96" rx="10"/><text class="dg-group-label" x="202" y="16">conventional · OpenCV</text><g class="dg-node dg-node--cyan"><rect x="20" y="105" width="156" height="60" rx="8"/><text class="dg-title" x="34" y="131.0">Orchard image</text><text class="dg-sub" x="34" y="149.0">same test image</text></g><g class="dg-node dg-node--accent"><rect x="196" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="210" y="66.0">Blur + HSV</text><text class="dg-sub" x="210" y="84.0">mean-shift</text></g><g class="dg-node dg-node--accent"><rect x="372" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="386" y="66.0">Red / yellow mask</text><text class="dg-sub" x="386" y="84.0">inRange</text></g><g class="dg-node dg-node--accent"><rect x="548" y="40" width="156" height="60" rx="8"/><text class="dg-title" x="562" y="66.0">Contours</text><text class="dg-sub" x="562" y="84.0">enclosing circles</text></g><g class="dg-node"><rect x="196" y="180" width="156" height="60" rx="8"/><text class="dg-title" x="210" y="206.0">Custom dataset</text><text class="dg-sub" x="210" y="224.0">~200 images</text></g><text class="dg-group-label" x="202" y="250">machine learning</text><g class="dg-node dg-node--accent"><rect x="372" y="180" width="156" height="60" rx="8"/><text class="dg-title" x="386" y="206.0">YOLOv5</text><text class="dg-sub" x="386" y="224.0">transfer learning</text></g><g class="dg-node dg-node--accent"><rect x="548" y="180" width="156" height="60" rx="8"/><text class="dg-title" x="562" y="206.0">Detections</text><text class="dg-sub" x="562" y="224.0">red / green apple</text></g><g class="dg-node"><rect x="724" y="105" width="156" height="60" rx="8"/><text class="dg-title" x="738" y="131.0">Apple count</text><text class="dg-sub" x="738" y="149.0">compared</text></g></svg></div><figcaption>Both pipelines run on the same orchard test image so their counts can be compared directly.</figcaption></figure>
+                </div>
+            </section>
+            <section class="block">
+                <h2 class="block-label">results</h2>
+                <div class="block-content">
+                <div class="results"><div class="result"><strong>66%</strong><span>YOLOv5 success rate on the orchard test images</span></div><div class="result"><strong>~150</strong><span>epochs for precision, recall and mAP to plateau</span></div><div class="result"><strong>16</strong><span>apple varieties sampled for the HSV colour ranges</span></div></div><figure class="project-hero project-hero--inline"><img src="../../assets/img/apple-steps.webp" alt="Three stacked panels: an apple tree, a black-and-white mask of the red apples, and the tree with numbered circles around each detected apple" width="560" height="896" loading="lazy"><figcaption>Colour approach on a second image: input, red mask, counted apples.</figcaption></figure>
+                <p>The edge-based method worked on a plain background but produced too many stray contours in an orchard. Colour masking was a clear improvement against green foliage. YOLOv5 beat the classical methods on every metric we measured, with precision, recall and mAP levelling off after about 150 epochs, and it counted apples correctly on the live webcam feed.</p>
+                <p>The trade-off: the classical pipeline needs no GPU and no labelled data, while YOLOv5 needs both and is sensitive to how its training data was captured. With our small dataset, the next steps were more data, varied natural light, and testing on low-power boards such as a Raspberry Pi.</p>
+                </div>
+            </section>
+            <!--
+            MEDIA: add a demo video or GIF here when available, e.g.
+            <section class="block">
+                <h2 class="block-label">demo</h2>
+                <div class="block-content">
+                    <figure class="project-hero"><video src="../../assets/video/apple-counting.mp4" controls muted playsinline preload="metadata" poster="../../assets/img/apple-counting-poster.webp"></video><figcaption>Caption</figcaption></figure>
+                </div>
+            </section>
+            -->
+
+            <nav class="pager" aria-label="More projects">
+                <a href="../line-follower/"><span>← previous</span><strong>3pi+ line follower</strong></a>
+                <a href="../brake-wear-warning/"><span>next →</span><strong>IoT brake-pad wear warning</strong></a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Aravind Sairam</p>
+            <p class="mono">hand-built · no frameworks · <a href="#main">back to top ↑</a></p>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js" defer></script>
+    <script src="../../assets/js/touches.js" defer></script>
+</body>
+</html>
