@@ -639,3 +639,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sv-arm--thin { stroke-width: 6; }
 .sv-ghost { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
 .sv-ghost path { stroke: var(--accent); }
+.sv-inflate { fill: none; stroke: var(--cyan-soft); stroke-width: 18; stroke-linejoin: round; }
+.sv-inflate-box { fill: var(--cyan-soft); stroke: none; transform-box: fill-box; }
+.sv-goal { fill: none; stroke: var(--accent); stroke-width: 2; }
+.sv-particles circle { fill: var(--accent); }
