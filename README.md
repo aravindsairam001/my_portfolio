@@ -1,6 +1,6 @@
 # Aravind Sairam: Portfolio
 
-Personal site for Aravind Sairam, robotics software engineer (perception and planning for automated parking, SLAM, computer vision).
+Personal site for Aravind Sairam, ADAS & robotics engineer (automated parking and surround-view systems from vehicle testing to production; computer vision and robot navigation).
 
 **Live:** https://aravindsairam.netlify.app/ (primary, Netlify) · mirror on GitHub Pages: https://aravindsairam001.github.io/my_portfolio/
 
