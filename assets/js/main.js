@@ -67,6 +67,24 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeNav(); toggle.focus(); } });
     }
 
+    // "More projects": on phones show three tiles and a button for the rest.
+    // Without JS every tile stays visible.
+    var miniGrid = document.querySelector('.mini-grid');
+    var miniMore = document.querySelector('.mini-more');
+    if (miniGrid && miniMore) {
+        var miniTotal = miniGrid.children.length;
+        miniGrid.id = miniGrid.id || 'more-projects';
+        miniMore.setAttribute('aria-controls', miniGrid.id);
+        miniGrid.classList.add('is-collapsible');
+        miniMore.hidden = false;
+        miniMore.addEventListener('click', function () {
+            var open = miniGrid.classList.toggle('is-expanded');
+            miniMore.setAttribute('aria-expanded', String(open));
+            miniMore.textContent = open ? 'Show fewer' : 'Show all ' + miniTotal + ' projects';
+            if (!open) miniGrid.scrollIntoView({ block: 'start' });
+        });
+    }
+
     if ('IntersectionObserver' in window) {
         // Active section in nav (homepage only)
         var links = {};
