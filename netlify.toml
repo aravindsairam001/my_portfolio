@@ -11,3 +11,36 @@
   from = "/my_portfolio/*"
   to = "/:splat"
   status = 301
+
+# Response headers (Netlify only; GitHub Pages ignores this file).
+# Security: no MIME sniffing, no framing by other sites, no camera/mic/location access.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+# Caching: fonts never change, so browsers keep them for a year. Images, icons and
+# video are kept for a week (refreshed in the background after that). If you replace
+# an image under the same filename, returning visitors may see the old one for up to
+# a week: give the new file a new name to update it at once. HTML, CSS and JS keep
+# Netlify's default (always revalidated), so edits show up immediately.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/assets/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

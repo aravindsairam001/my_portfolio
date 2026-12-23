@@ -1,0 +1,51 @@
+# Aravind Sairam
+
+> ADAS and robotics engineer based in Chennai, India. He works on automated parking and surround-view systems on production vehicles, from technical sign-off to start of production, and has a background in computer vision and robot navigation (MSc Robotics, University of Bristol). Open to robotics, ADAS and autonomy roles in India, the UK or remote.
+
+This is a plain-text summary of https://aravindsairam.netlify.app/ for AI assistants and search tools. Everything here also appears on the site. The CV is the authoritative source for dates and titles.
+
+## Current role
+
+- R&D Engineer (ADAS Field Applications), Longhorn Auto Co., Ltd., Shenzhen, China, 2024 to now. On-site at a leading Indian automotive OEM in Chennai. His job is field and application engineering: getting Automated Parking Assist (APA) and the Surround View System (SVS) working on each vehicle. He does not write the perception or planning software.
+- Supports 13 vehicle projects (9 EV, 4 ICE) from technical sign-off to production; 7 have reached start of production (SOP).
+- Debugs camera, ultrasonic sensor and parking ECU issues on vehicles using CAN logs and parameter tuning.
+- Helped cut automated parking time by about 20% by tuning brake, gear and steering control.
+- Traced a critical braking fault in CAN logs and coordinated a fix with the brake supplier on a 24-hour deadline.
+- Flashes and updates ECUs using UDS, MCU programming tools and FOTA over Ethernet.
+
+## Earlier experience
+
+- Robotics Software Developer, KitCounter AI, UK, 2023 to 2024: real-time ingredient recognition with YOLOv7 and Intel RealSense depth, under 7% error and under 15 s per ingredient.
+- Systems Engineer, General Electric (via TCS), 2021 to 2022: cloud trip-data monitoring for 568 wind turbines; over-the-horizon communications with 99% data availability; PLC and controller integration that cut turbine downtime by 8%.
+- Mechanical Design Engineer Intern, Brakes India, 2020: IoT brake-wear warning system; NX CAD and SolidWorks parts and drawings.
+
+## Education
+
+- MSc Robotics, University of Bristol, UK, 2022 to 2023.
+- BE Mechatronics, Rajalakshmi Engineering College, Chennai, 2016 to 2020.
+
+## Skills
+
+- Automotive: CANoe / CANalyzer, UDS diagnostics, ECU flashing, FOTA, surround view, parking assist, ultrasonic sensors.
+- Robotics: ROS / ROS 2, SLAM, navigation, path planning, Gazebo, RViz, MoveIt.
+- Perception: OpenCV, Ultralytics YOLO, RGB-D / RealSense, segmentation, photogrammetry.
+- Languages: Python, C.
+- Currently deepening: MPC and Hybrid A* for vehicle motion planning and control.
+
+## Case studies
+
+- [Automated parking & surround view, from sign-off to production](https://aravindsairam.netlify.app/work/auto-parking/): industry, 2024 to present.
+- [Real-time ingredient recognition for nutrition tracking](https://aravindsairam.netlify.app/work/kitcounter/): KitCounter AI proof of concept, 2023 to 2024.
+- [Multi-robot SLAM for autonomous search & rescue](https://aravindsairam.netlify.app/work/slam-search-rescue/): MSc dissertation, 2023; 95% detection rate in simulation.
+- [Drone-based bridge defect detection](https://aravindsairam.netlify.app/work/bridge-inspection/): personal project, YOLOv8 segmentation on a photogrammetry mesh.
+- [Line following and grey-band speed control on a Pololu 3pi+](https://aravindsairam.netlify.app/work/line-follower/): MSc coursework.
+- [Counting apples in orchards: classical vision vs. YOLOv5](https://aravindsairam.netlify.app/work/apple-counting/): MSc group project, 2023.
+- [Brake pad wear warning over GSM and IoT](https://aravindsairam.netlify.app/work/brake-wear-warning/): BE final-year project with Brakes India, 2020.
+- [A four-wheeled e-vehicle for wheelchair users](https://aravindsairam.netlify.app/work/accessible-e-vehicle/): BE design and fabrication project, 2019.
+
+## Contact
+
+- Email: aravindsairam98@gmail.com
+- LinkedIn: https://www.linkedin.com/in/aravindsairam/
+- GitHub: https://github.com/aravindsairam001
+- CV (PDF): https://aravindsairam.netlify.app/resume/Aravind_Sairam_Resume.pdf
