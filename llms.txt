@@ -1,12 +1,12 @@
 # Aravind Sairam
 
-> ADAS and robotics engineer based in Chennai, India. He works on automated parking and surround-view systems on production vehicles, from technical sign-off to start of production, and has a background in computer vision and robot navigation (MSc Robotics, University of Bristol). Open to robotics, ADAS and autonomy roles in India, the UK or remote.
+> ADAS and robotics engineer based in Chennai, India, working on automated parking and surround-view systems on production vehicles, from technical sign-off to start of production. Background in computer vision and robot navigation (MSc Robotics, University of Bristol). Open to robotics, ADAS and autonomy roles in India, the UK or remote.
 
-This is a plain-text summary of https://aravindsairam.netlify.app/ for AI assistants and search tools. Everything here also appears on the site. The CV is the authoritative source for dates and titles.
+This is a plain-text summary of https://aravindsairam.netlify.app/ for AI assistants and search tools. Everything here also appears on the site.
 
 ## Current role
 
-- R&D Engineer (ADAS Field Applications), Longhorn Auto Co., Ltd., Shenzhen, China, 2024 to now. On-site at a leading Indian automotive OEM in Chennai. His job is field and application engineering: getting Automated Parking Assist (APA) and the Surround View System (SVS) working on each vehicle. He does not write the perception or planning software.
+- R&D Engineer (ADAS Field Applications), Longhorn Auto Co., Ltd., Shenzhen, China, 2024 to now. On-site at a leading Indian automotive OEM in Chennai. The job is field and application engineering: getting Automated Parking Assist (APA) and the Surround View System (SVS) working on each vehicle. It does not include writing the perception or planning software.
 - Supports 13 vehicle projects (9 EV, 4 ICE) from technical sign-off to production; 7 have reached start of production (SOP).
 - Debugs camera, ultrasonic sensor and parking ECU issues on vehicles using CAN logs and parameter tuning.
 - Helped cut automated parking time by about 20% by tuning brake, gear and steering control.
