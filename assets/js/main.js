@@ -58,12 +58,18 @@
         toggle.setAttribute('aria-label', 'Open menu');
     }
     if (toggle && nav) {
-        toggle.addEventListener('click', function () {
+        toggle.addEventListener('click', function (e) {
             var open = nav.classList.toggle('is-open');
             toggle.setAttribute('aria-expanded', String(open));
             toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            // The menu comes before the toggle in the page, so move keyboard focus into it.
+            if (open && e.detail === 0) { var first = nav.querySelector('a'); if (first) first.focus(); }
         });
         nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeNav(); });
+        // Close the open menu once keyboard focus leaves the header.
+        document.querySelector('.site-header').addEventListener('focusout', function (e) {
+            if (nav.classList.contains('is-open') && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closeNav();
+        });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeNav(); toggle.focus(); } });
     }
 
@@ -84,6 +90,27 @@
             if (!open) miniGrid.scrollIntoView({ block: 'start' });
         });
     }
+
+    // Copy-email button: shown only where the Clipboard API works (it needs HTTPS).
+    document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
+        if (!navigator.clipboard || !window.isSecureContext) return;
+        btn.hidden = false;
+        var label = btn.textContent, timer;
+        btn.setAttribute('aria-label', 'Copy email address');
+        btn.addEventListener('click', function () {
+            navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
+                btn.textContent = 'Copied ✓';
+                btn.classList.add('is-done');
+                btn.setAttribute('aria-label', 'Copied email address');
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    btn.textContent = label;
+                    btn.classList.remove('is-done');
+                    btn.setAttribute('aria-label', 'Copy email address');
+                }, 2000);
+            });
+        });
+    });
 
     if ('IntersectionObserver' in window) {
         // Active section in nav (homepage only)

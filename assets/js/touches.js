@@ -12,6 +12,10 @@
     var root = document.documentElement;
     var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+    // Animations still running when the visitor prints are finished at once, so paper never shows a half-typed label or a half-counted figure.
+    var finishers = [];
+    window.addEventListener('beforeprint', function () { finishers.splice(0).forEach(function (f) { f(); }); });
+
     /* ---------- section labels type out ---------- */
     var typeObs = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -31,13 +35,16 @@
         ghost.textContent = full;
         el.textContent = '';
         el.append(shown, caret, ghost);
-        var step = Math.max(18, Math.min(38, 700 / full.length));
+        var step = Math.max(18, Math.min(38, 700 / full.length)), stopped = false;
+        function done() { stopped = true; el.textContent = full; el.removeAttribute('aria-label'); el.classList.remove('is-typing'); }
+        finishers.push(done);
         (function tick() {
+            if (stopped) return;
             i++;
             shown.textContent = full.slice(0, i);
             ghost.textContent = full.slice(i);
             if (i < full.length) setTimeout(tick, step);
-            else setTimeout(function () { el.textContent = full; el.removeAttribute('aria-label'); el.classList.remove('is-typing'); }, 900);
+            else setTimeout(function () { if (!stopped) done(); }, 900);
         })();
     }
     document.querySelectorAll('.section-index').forEach(function (el) { typeObs.observe(el); });
@@ -58,12 +65,15 @@
         var target = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length;
         var pre = text.slice(0, m.index), post = text.slice(m.index + m[1].length);
         el.setAttribute('aria-label', text);
-        var t0 = performance.now(), dur = 1100;
+        var t0 = performance.now(), dur = 1100, stopped = false;
+        function done() { stopped = true; el.textContent = text; el.removeAttribute('aria-label'); }
+        finishers.push(done);
         (function frame(now) {
+            if (stopped) return;
             var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
             el.textContent = pre + (target * e).toFixed(dec) + post;
             if (p < 1) requestAnimationFrame(frame);
-            else { el.textContent = text; el.removeAttribute('aria-label'); }
+            else done();
         })(t0);
     }
     document.querySelectorAll('.facts dd, .result strong').forEach(function (el) {

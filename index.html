@@ -15,23 +15,29 @@
     <meta property="og:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aravind Sairam, ADAS & Robotics Engineer: automated parking and surround view, from vehicle testing to production.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Aravind Sairam: ADAS & Robotics Engineer">
     <meta name="twitter:description" content="ADAS and robotics engineer working on automated parking and surround-view systems, from vehicle testing to production. Computer vision and robot navigation. MSc Robotics, University of Bristol.">
     <meta name="twitter:image" content="https://aravindsairam.netlify.app/assets/img/og-card.jpg">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <meta name="twitter:image:alt" content="Aravind Sairam, ADAS & Robotics Engineer: automated parking and surround view, from vehicle testing to production.">
+    <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
     <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Aravind Sairam", "jobTitle": "ADAS & Robotics Engineer", "url": "https://aravindsairam.netlify.app/", "image": "https://aravindsairam.netlify.app/assets/img/og-aravind.jpg", "worksFor": {"@type": "Organization", "name": "Longhorn Auto Co., Ltd.", "address": {"@type": "PostalAddress", "addressLocality": "Shenzhen", "addressCountry": "CN"}}, "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Bristol"}, {"@type": "CollegeOrUniversity", "name": "Rajalakshmi Engineering College"}], "knowsAbout": ["ADAS", "Automated parking", "Surround view", "CAN", "UDS diagnostics", "Computer vision", "ROS", "Robot navigation", "Python", "C"], "sameAs": ["https://www.linkedin.com/in/aravindsairam/", "https://github.com/aravindsairam001"]}</script>
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download], [href$='.pdf'], [href^='mailto:']"}}]},"eagerness":"moderate"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://aravindsairam.netlify.app/#page", "url": "https://aravindsairam.netlify.app/", "name": "Aravind Sairam: ADAS & Robotics Engineer", "mainEntity": {"@id": "https://aravindsairam.netlify.app/#person"}}, {"@type": "WebSite", "@id": "https://aravindsairam.netlify.app/#site", "url": "https://aravindsairam.netlify.app/", "name": "Aravind Sairam"}, {"@type": "Person", "@id": "https://aravindsairam.netlify.app/#person", "name": "Aravind Sairam", "jobTitle": "ADAS & Robotics Engineer", "url": "https://aravindsairam.netlify.app/", "image": "https://aravindsairam.netlify.app/assets/img/og-aravind.jpg", "worksFor": {"@type": "Organization", "name": "Longhorn Auto Co., Ltd.", "address": {"@type": "PostalAddress", "addressLocality": "Shenzhen", "addressCountry": "CN"}}, "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Bristol"}, {"@type": "CollegeOrUniversity", "name": "Rajalakshmi Engineering College"}], "knowsAbout": ["ADAS", "Automated parking", "Surround view", "CAN", "UDS diagnostics", "Computer vision", "ROS", "Robot navigation", "Python", "C"], "sameAs": ["https://www.linkedin.com/in/aravindsairam/", "https://github.com/aravindsairam001"]}]}</script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="container header-inner">
-            <a href="#top" class="brand" aria-label="Aravind Sairam, home">
+            <a href="#top" class="brand">
                 <span class="brand-mark" aria-hidden="true">AS</span>
                 <span class="brand-name">Aravind Sairam</span>
             </a>
@@ -200,7 +206,7 @@
 
                 <article class="case reveal">
                     <div class="case-media case-media--video">
-                        <video src="assets/video/slam-husky.mp4" poster="assets/img/slam-husky-poster.webp" width="1280" height="646" muted loop playsinline preload="none" data-autoplay aria-label="Simulation footage: a Husky robot mapping an office in Gazebo while the map builds up in RViz"></video>
+                        <video src="assets/video/slam-husky.mp4" poster="assets/img/slam-husky-poster.webp" width="1280" height="646" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video><p class="sr-only">Simulation footage: a Husky robot mapping an office in Gazebo while the map builds up in RViz</p>
                     </div>
                     <div class="case-body">
                         <p class="case-meta">2023 · MSc dissertation · University of Bristol &amp; UWE</p>
@@ -386,13 +392,13 @@
 <rect x="288" y="158" width="60" height="38" rx="4" class="sv-fill"/>
 <text x="302" y="182" class="sv-label">GSM</text>
 <g class="sv-waves" opacity="0"><path d="M310 148 A12 12 0 0 1 326 148"/><path d="M304 140 A20 20 0 0 1 332 140"/><path d="M298 132 A28 28 0 0 1 338 132"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.72;0.97"/></g>
-<rect x="250" y="22" width="130" height="80" rx="6" class="sv-fill"/>
-<text x="260" y="40" class="sv-label">ThingSpeak · km left</text>
+<rect x="244" y="22" width="148" height="80" rx="6" class="sv-fill"/>
+<text x="254" y="40" class="sv-label">ThingSpeak · km left</text>
 <path class="sv-chart" pathLength="100" stroke-dasharray="100" d="M262 56 L282 60 L300 66 L318 70 L336 78 L354 88 L368 94">
   <animate attributeName="stroke-dashoffset" dur="6.0s" repeatCount="indefinite" values="100;0;0;100" keyTimes="0;0.7;0.97;1"/>
 </path>
 <path class="sv-threshold" d="M262 86 H370"/>
-<g opacity="0"><rect x="246" y="206" width="134" height="26" rx="8" class="sv-sms"/><text x="258" y="223" class="sv-label sv-label--dark">SMS · WORN BRAKE PAD</text><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.76;0.97"/></g>
+<g opacity="0"><rect x="222" y="206" width="160" height="26" rx="8" class="sv-sms"/><text x="302" y="223" text-anchor="middle" class="sv-label sv-label--dark">SMS · WORN BRAKE PAD</text><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.76;0.97"/></g>
 </svg></div>
                         <div class="mini-body">
                             <p class="case-meta">2020 · Arduino · GSM · ThingSpeak</p>
@@ -609,7 +615,7 @@
                         <p class="section-sub">Open to conversations about robotics, ADAS and autonomy roles in India, the UK or remote.</p>
                     </header>
                     <ul class="contact-list">
-                        <li><span>email</span><a href="mailto:aravindsairam98@gmail.com" data-goatcounter-click="email-contact">aravindsairam98@gmail.com</a></li>
+                        <li><span>email</span><div class="contact-val"><a href="mailto:aravindsairam98@gmail.com" data-goatcounter-click="email-contact">aravindsairam98@gmail.com</a><button class="copy-btn" type="button" data-copy="aravindsairam98@gmail.com" data-goatcounter-click="email-copy" hidden>Copy</button></div></li>
                         <li><span>linkedin</span><a href="https://www.linkedin.com/in/aravindsairam/" target="_blank" rel="noopener" data-goatcounter-click="linkedin-contact">in/aravindsairam</a></li>
                         <li><span>github</span><a href="https://github.com/aravindsairam001" target="_blank" rel="noopener" data-goatcounter-click="github-contact">aravindsairam001</a></li>
                         <li><span>based</span>Chennai, India</li>
@@ -619,7 +625,7 @@
                     <input type="hidden" name="access_key" value="1f0719c7-d4b2-4003-9548-0416c24f42be">
                     <input type="hidden" name="subject" value="New message from portfolio">
                     <input type="hidden" name="from_name" value="Portfolio website">
-                    <label class="hp" aria-hidden="true">Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+                    <label class="hp" aria-hidden="true">Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1"></label>
                     <div class="field-row">
                         <label><span>Name</span><input type="text" name="name" required autocomplete="name"></label>
                         <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
